@@ -3,6 +3,7 @@ export const newYearMenuPrice = 2490;
 
 export const newYearCopy = {
   cs: {
+    soldOut: "Vyprodáno",
     event: "Silvestrovský večer",
     label: "Menu a poptávka stolu",
     date: "31. prosince 2026",
@@ -28,6 +29,7 @@ export const newYearCopy = {
     photo: "Přípitek dvěma sklenkami prosecca při svíčkách",
   },
   en: {
+    soldOut: "Sold out",
     event: "New Year’s Eve",
     label: "Menu and table enquiries",
     date: "31 December 2026",
@@ -53,6 +55,7 @@ export const newYearCopy = {
     photo: "Two glasses of prosecco raised in a candlelit toast",
   },
   it: {
+    soldOut: "Tutto esaurito",
     event: "Capodanno alla Piccola Perla",
     label: "Scoprite il menù di Capodanno",
     date: "31 dicembre 2026",
@@ -78,6 +81,7 @@ export const newYearCopy = {
     photo: "Due calici di prosecco alzati per un brindisi a lume di candela",
   },
   de: {
+    soldOut: "Ausverkauft",
     event: "Silvester bei La Piccola Perla",
     label: "Silvestermenü und Tischanfrage",
     date: "31. Dezember 2026",

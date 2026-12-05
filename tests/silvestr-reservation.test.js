@@ -23,7 +23,7 @@ async function request(handler, { body = reservation, origin = "https://lapiccol
 
 test("sends only to the forwarding inbox with the fixed subject and reuses its retry key", async () => {
   const calls = [];
-  const handler = createReservationHandler({
+  const handler = createReservationHandler({ soldOut: false,
     now,
     getSender: sender,
     send: async (url, options) => {
@@ -55,7 +55,7 @@ test("sends only to the forwarding inbox with the fixed subject and reuses its r
 
 test("identical details submitted separately each produce a message, while retrying the same form deduplicates", async () => {
   const keys = [];
-  const handler = createReservationHandler({ now, getSender: sender, send: async (_, options) => {
+  const handler = createReservationHandler({ soldOut: false, now, getSender: sender, send: async (_, options) => {
     keys.push(options.headers["Idempotency-Key"]);
     return Response.json({ id: "test_message" });
   } });
@@ -68,7 +68,7 @@ test("identical details submitted separately each produce a message, while retry
 
 test("rejects invalid, automated, cross-origin and expired submissions before contacting Resend", async () => {
   const send = () => assert.fail("Unexpected mail delivery.");
-  const handler = createReservationHandler({ now, getSender: sender, send });
+  const handler = createReservationHandler({ soldOut: false, now, getSender: sender, send });
   assert.equal((await request(handler, { origin: "https://example.test" })).statusCode, 403);
   assert.equal((await request(handler, { method: "GET" })).statusCode, 405);
   assert.equal((await request(handler, { body: { ...reservation, guests: "0" } })).statusCode, 422);
@@ -76,19 +76,25 @@ test("rejects invalid, automated, cross-origin and expired submissions before co
   assert.equal((await request(handler, { body: { ...reservation, email: "guest@example.test\r\nBcc:test@example.test" } })).statusCode, 422);
   assert.equal((await request(handler, { body: { ...reservation, companyWebsite: "spam" } })).statusCode, 400);
   assert.equal((await request(handler, { body: { ...reservation, note: "x".repeat(4500) } })).statusCode, 400);
-  assert.equal((await request(createReservationHandler({
+  assert.equal((await request(createReservationHandler({ soldOut: false,
     now: () => new Date("2026-12-31T23:00:00Z"), getSender: sender, send,
   }))).statusCode, 410);
 });
 
 test("marks local submissions as preview and distinguishes missing settings from a provider failure", async () => {
-  const preview = createReservationHandler({ now, preview: true, send: () => assert.fail("Preview contacted provider.") });
+  const preview = createReservationHandler({ soldOut: false, now, preview: true, send: () => assert.fail("Preview contacted provider.") });
   assert.deepEqual((await request(preview, { origin: "http://127.0.0.1:4187" })).body, { status: "preview" });
   const host = "perla-preview.vercel.app";
   assert.deepEqual((await request(preview, { origin: `https://${host}`, host })).body, { status: "preview" });
   assert.equal((await request(preview, { origin: "https://example.test", host })).statusCode, 403);
-  assert.equal((await request(createReservationHandler({ now }), { origin: `https://${host}`, host })).statusCode, 403);
-  assert.equal((await request(createReservationHandler({ now, getSender: () => ({}) }))).statusCode, 503);
-  const failed = createReservationHandler({ now, getSender: sender, send: async () => new Response(null, { status: 500 }) });
+  assert.equal((await request(createReservationHandler({ soldOut: false, now }), { origin: `https://${host}`, host })).statusCode, 403);
+  assert.equal((await request(createReservationHandler({ soldOut: false, now, getSender: () => ({}) }))).statusCode, 503);
+  const failed = createReservationHandler({ soldOut: false, now, getSender: sender, send: async () => new Response(null, { status: 500 }) });
   assert.deepEqual((await request(failed)).body, { error: "delivery" });
+});
+
+test("sold-out New Year reservations stop before delivery", async () => {
+  const result = await request(createReservationHandler({ soldOut: true, send: () => assert.fail("Unexpected delivery") }));
+  assert.equal(result.statusCode, 409);
+  assert.equal(result.body.error, "sold_out");
 });

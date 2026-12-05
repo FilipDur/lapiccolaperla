@@ -3,6 +3,7 @@ import { ArrowDown, ArrowUpRight, Phone, X } from "lucide-react";
 import { newYearCopy, newYearDate, newYearMenuPrice } from "./newYearCopy.js";
 import { newYearCourses } from "./newYearMenu.js";
 import { routeHref } from "./routes.js";
+import { newYearSoldOut } from "../../lib/newYearAvailability.js";
 import NewYearReservation from "./NewYearReservation.jsx";
 import "./new-year.css";
 
@@ -138,7 +139,7 @@ export default function NewYearPage({ language, allergy, showReservation }) {
             <a className="r-button" href="#silvestrovske-menu">
               {text.viewMenu}<ArrowDown size={17} aria-hidden="true" />
             </a>
-            {showReservation ? (
+            {newYearSoldOut ? <strong>{text.soldOut}</strong> : showReservation ? (
               <a className="r-text-link" href="#silvestrovska-rezervace">
                 {text.reserve}<ArrowUpRight size={17} aria-hidden="true" />
               </a>
@@ -153,7 +154,7 @@ export default function NewYearPage({ language, allergy, showReservation }) {
 
       <aside className="r-new-year-information">
         <div><h2>{text.depositLabel}</h2><p>{text.depositTerms}</p></div>
-        <p>{showReservation ? text.reservationInfo : text.booking}</p>
+        {!newYearSoldOut && <p>{showReservation ? text.reservationInfo : text.booking}</p>}
       </aside>
 
       <section className="r-new-year-paper" id="silvestrovske-menu" aria-labelledby="r-new-year-menu-title">
@@ -203,7 +204,7 @@ export default function NewYearPage({ language, allergy, showReservation }) {
         </div>
       </section>
       <p className="r-new-year-allergy">{allergy}</p>
-      {showReservation && <NewYearReservation language={language} />}
+      {!newYearSoldOut && showReservation && <NewYearReservation language={language} />}
     </article>
   );
 }

@@ -54,7 +54,10 @@ function getReservation(payload) {
   return { name, email, guests: Number(guestCount), time, note, ...(phone ? { phone } : {}) };
 }
 
+import { newYearSoldOut } from "../lib/newYearAvailability.js";
+
 export function createReservationHandler({
+  soldOut = newYearSoldOut,
   preview = false,
   send = fetch,
   getSender = configuredSender,
@@ -69,6 +72,8 @@ export function createReservationHandler({
       response.setHeader("Allow", "POST");
       return respond(response, 405, { error: "method" });
     }
+
+    if (soldOut) return respond(response, 409, { error: "sold_out" });
 
     const origin = request.headers.origin;
     const permittedOrigin = preview

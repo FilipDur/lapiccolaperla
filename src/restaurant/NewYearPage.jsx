@@ -35,7 +35,7 @@ export function NewYearPromotion({ language }) {
       <span className="r-new-year-feature-copy">
         <time className="r-eyebrow" dateTime={newYearDate}>{text.date}</time>
         <span className="r-new-year-feature-title">{text.event}</span>
-        <span className="r-new-year-feature-link">{text.label}<ArrowUpRight size={16} aria-hidden="true" /></span>
+        <span className="r-new-year-feature-link">{newYearSoldOut ? `${text.soldOut} · ${text.viewMenu}` : text.label}<ArrowUpRight size={16} aria-hidden="true" /></span>
       </span>
     </a>
   );
@@ -106,9 +106,9 @@ export function NewYearInvitation({ language, eligible, inline = false }) {
           <img className="r-new-year-invitation-logo" src="/logo-transparent.png" alt="La Piccola Perla" width="1200" height="190" />
           <p className="r-eyebrow"><time dateTime={newYearDate}>{text.date}</time></p>
           <h2 id="new-year-invitation-title">{text.heading[0]} <em>{text.heading[1]}</em></h2>
-          <p id="new-year-invitation-description">{text.invite}</p>
+          <p id="new-year-invitation-description">{newYearSoldOut ? text.soldOut : text.invite}</p>
           <a className="r-button" href={routeHref("newYear", language)} onClick={close}>
-            {text.discover}<ArrowUpRight size={18} aria-hidden="true" />
+            {newYearSoldOut ? text.viewMenu : text.discover}<ArrowUpRight size={18} aria-hidden="true" />
           </a>
           <button className="r-new-year-continue" type="button" onClick={close}>{text.continue}</button>
         </div>

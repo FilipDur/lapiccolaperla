@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 170 190" fill="none" stroke="#e9b879" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <g id="vine">
+      <path d="M85 0C78 32 40 48 36 31C33 18 55 18 53 28C52 35 43 34 44 29M85 0C77 22 38 41 22 49C8 56 1 66 8 74C18 84 34 66 21 61C14 58 11 67 16 69"/>
+      <path d="M76 24Q74 37 59 44Q31 57 34 81Q24 72 26 60Q28 48 50 42Q70 36 76 24ZM10 84Q14 79 21 77Q26 75 29 69Q30 81 10 84Z" stroke-width=".75"/>
+      <path d="M85 36Q77 57 56 62Q41 66 42 79Q43 95 59 92C74 89 65 67 54 74Q47 79 53 84Q60 88 60 81M85 46Q75 61 66 64Q80 66 82 73Q76 73 70 70M38 61C33 79 49 111 68 108Q76 107 75 99Q74 94 69 98M54 102Q34 95 9 95M85 114Q83 88 71 80Q80 81 85 89"/>
+      <path d="M43 40Q26 44 23 32Q31 32 43 40ZM24 41Q6 42 4 53Q11 46 24 41ZM38 94Q29 84 18 88Q29 88 38 94ZM50 52Q56 41 76 39Q64 48 50 52Z" fill="#e9b879" fill-opacity=".72"/>
+      <path d="M85 120C82 107 72 105 63 120Q52 137 42 135Q33 135 34 126C35 121 43 120 45 125Q46 128 41 129M85 127C73 125 64 145 47 143Q26 140 21 116Q16 98 0 101M85 190C81 158 54 163 49 146Q67 146 77 132Q76 143 71 147C64 154 78 163 85 158"/>
+      <path d="M71 117Q59 138 52 136M78 132Q78 153 85 149M60 151Q64 155 68 155M40 118Q50 117 54 122Q56 115 50 110M0 111Q13 105 17 120Q4 117 0 111" stroke-width=".7"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#vine"/>
+      <use xlink:href="#vine" transform="translate(170) scale(-1 1)"/>
+      <path d="M85 9L90 21L85 30L80 21ZM85 51Q76 61 85 75Q94 61 85 51ZM85 125L90 114L85 101L80 114Z" fill="#e9b879" fill-opacity=".5"/>
+    </g>
+  </defs>
+  <use xlink:href="#flower" stroke-width=".85" opacity=".58"/>
+</svg>

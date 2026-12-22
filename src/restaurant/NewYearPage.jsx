@@ -41,7 +41,7 @@ export function NewYearPromotion({ language }) {
   );
 }
 
-export function NewYearInvitation({ language, eligible }) {
+export function NewYearInvitation({ language, eligible, inline = false }) {
   const text = newYearCopy[language];
   const dialogRef = useRef(null);
   const checkedEntry = useRef(false);
@@ -61,27 +61,29 @@ export function NewYearInvitation({ language, eligible }) {
   useEffect(() => {
     if (!eligible || !show) return;
     const dialog = dialogRef.current;
-    dialog.showModal();
+    if (!inline) dialog.showModal();
     try {
       window.sessionStorage.setItem(invitationStorageKey, "1");
     } catch { /* Keep the current visit usable with storage disabled. */ }
+    if (inline) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       if (dialog.open) dialog.close();
       document.body.style.overflow = previousOverflow;
     };
-  }, [eligible, show]);
+  }, [eligible, show, inline]);
 
   if (!eligible || !show) return null;
+  const Container = inline ? "aside" : "dialog";
   const close = () => {
-    dialogRef.current?.close();
+    if (!inline) dialogRef.current?.close();
     setShow(false);
   };
 
   return (
-    <dialog
-      className="r-new-year-dialog"
+    <Container
+      className={inline ? "r-invitation-inline r-container" : "r-new-year-dialog"}
       ref={dialogRef}
       aria-labelledby="new-year-invitation-title"
       aria-describedby="new-year-invitation-description"
@@ -90,15 +92,15 @@ export function NewYearInvitation({ language, eligible }) {
         close();
       }}
       onClick={(event) => {
-        if (event.target === event.currentTarget) close();
+        if (!inline && event.target === event.currentTarget) close();
       }}
     >
       <div className="r-new-year-dialog-layout">
         <div className="r-new-year-dialog-photo">
-          <CampaignPhoto alt="" sizes="(max-width: 560px) 100vw, 440px" />
+          <CampaignPhoto alt="" sizes="(max-width: 560px) 100vw, 440px" loading={inline ? "lazy" : "eager"} />
         </div>
         <div className="r-new-year-invitation">
-          <button className="r-new-year-close" type="button" aria-label={text.close} onClick={close} autoFocus>
+          <button className="r-new-year-close" type="button" aria-label={text.close} onClick={close} autoFocus={!inline}>
             <X size={22} aria-hidden="true" />
           </button>
           <img className="r-new-year-invitation-logo" src="/logo-transparent.png" alt="La Piccola Perla" width="1200" height="190" />
@@ -111,7 +113,7 @@ export function NewYearInvitation({ language, eligible }) {
           <button className="r-new-year-continue" type="button" onClick={close}>{text.continue}</button>
         </div>
       </div>
-    </dialog>
+    </Container>
   );
 }
 

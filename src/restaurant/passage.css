@@ -1,0 +1,67 @@
+/* A short seal and wordmark reveal, only for in-site page changes. */
+.r-passage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 30px;
+  pointer-events: none;
+  z-index: 99;
+  color: #e6bd77;
+  background: radial-gradient(ellipse at 50% 35%,#9f2d2b, #681412 54%, #410a0a);
+  animation: perla-passage .87s cubic-bezier(.68,0,.24,1) both;
+}
+.r-passage::before {
+  content: "";
+  position: absolute;
+  inset: clamp(12px,2.1vw,36px);
+  border: 1px solid #e9c5807a;
+  outline: 1px solid #e9c58033;
+  outline-offset: -6px;
+  background: url("/images/perlova-engraving.svg") no-repeat bottom / max(100%, 720px) auto;
+  opacity: .63;
+}
+.r-passage-seal {
+  position: relative;
+  width: clamp(94px, 9.8vw, 154px);
+  aspect-ratio: 1;
+  border: 1px solid #e8c27ca1;
+  border-radius: 50%;
+  animation: perla-turn .66s cubic-bezier(.15,.55,.3,1) both;
+}
+.r-passage-seal::before {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border-radius: inherit;
+  border: 1px dashed #fff3cc73;
+}
+.r-passage-seal svg { display: block; width: 100%; }
+.r-passage-logo {
+  width: min(64vw, 346px);
+  aspect-ratio: 1200/190;
+  background: url("/logo-transparent.png") center / contain no-repeat;
+  filter: brightness(0) invert(1) sepia(.25);
+  animation: perla-mark .44s .06s ease-out both;
+}
+@keyframes perla-passage {
+  0%, 62% { clip-path: inset(0); }
+  100% { clip-path: inset(0 0 100%); visibility: hidden; }
+}
+/* Hand off the seal to the matching double doors of the restaurant. */
+.restaurant-site [data-page="about"] ~ .r-passage { animation-name: perla-welcome; }
+@keyframes perla-welcome {
+  0%, 40% { opacity: 1; }
+  76%, 100% { opacity: 0; visibility: hidden; }
+}
+@keyframes perla-turn {
+  from { transform: perspective(580px) rotateY(-240deg) scale(.71); opacity: .35; }
+  to { transform: perspective(580px) rotateY(0) scale(1); opacity: 1; }
+}
+@keyframes perla-mark {
+  from { transform: translateY(15px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .r-passage { display: none; }
+}

@@ -54,6 +54,22 @@ export function MenuOffers({ language, specialItems = [], specialStatus = "loadi
   </section>;
 }
 
+// Small, unlabelled pen drawings. The category name is always the link text.
+const engravings = {
+  soups: "M2 14q18-4 36 0q-18 5-36 0Zm1 1q2 12 13 13h8q11-1 13-13M7 17q2 6 6 7m-2-6 3 4m-2 8h16M14 10C18 6 11 7 15 3m5 7c5-4-4-5 1-9m4 10c5-4-3-5 2-8",
+  salads: "M3 16q17 4 34 0c-3 17-28 17-34 0Zm5 4 3 4m2-3 2 3M5 16C-1 9 5 5 10 11C4 3 18 2 18 10C21-1 30 3 27 9C35 1 43 12 33 16M14 17C4 8 15 8 18 15Q21 8 25 12q2 2-1 5m2-1q3-6 8-4m-21 18h14",
+  starters: "M3 20q17 7 34 0q-7 11-27 6l-7-6Zm3 0c-2-5 3-10 9-11 0-5 8-6 11-3 3 3 3 7 2 9q6 0 6 6m-20 1c-1-8 7-13 13-7m-8 6q0-5 6-5m-4-5q1-3 4-2M6 17q4-6 9-3M8 19q2-4 6-2m-5-7 4 1m0 19h14",
+  pasta: "M2 23q18 5 36 0Q20 36 2 23Zm4 0c-1-6 4-5 5-8 2-3 11-3 13-2 8 0 11 7 11 10M10 24q-2-7 9-8c12-4 9 8 13 8m-19 0c1-8 10-6 15 0m-12 0q3-6 8 0M11 18q3-6 10-3m2-2 12-10 1 2-9 9M6 20l5 2",
+  pizza: "M2 14C2 1 38 1 38 14v4c0 12-36 12-36 0v-4Zm0 0c0 13 36 13 36 0M6 14c0-9 28-9 28 0s-28 9-28 0Zm6 1a2 1.5 0 1 0 4 0 2 1.5 0 1 0-4 0m10-4q7 1 3 3t-3-3Zm-3 7 4-1m5-2 2-1M8 21l1 2m4 0 1 2m4-1 1 2",
+  meat: "M3 19C0 10 11 4 21 5c8 2 12 2 15 7s0 12-7 14c-6 2-9-5-16-3s-8 1-10-4Zm0-3c3 8 9 1 15 3s15 9 19-4M7 14c0-5 10-10 17-5s7 12-4 8-13 2-13-3Zm18-2c2-3 8 0 7 3s-5 3-6 2M11 14l4-5m0 6 4-6m0 6 3-4m4 13 1 2",
+  seafood: "M2 15Q16 0 31 13l7-5-2 8 2 7-7-5Q15 31 2 15Zm10-6q5 7 0 13M8 14h1m8-3 3 3-3 3m6-4 2 2-2 3m-6 0 4 1M9 10Q18 0 25 8M14 23l4 4 4-5M4 17h4",
+  sides: "M3 12 22 5l15 6v10l-18 7L3 22V12Zm0 0 16 6 18-7M19 18v10M9 12l4 1m1-4 4 2m0 3 3 1m2-4 4 1m-6-4 3 1M6 17v3m5-1v2m4-1v3m8-2 2-2m2 3 4-6m2 3 1-2",
+  desserts: "M4 15 25 5q9 2 11 9v11H5L4 15Zm0 0 32-1M5 19l31-1M5 22l31-1M2 26q18 7 36 0M17 11c0-4 7-4 7 0s-7 4-7 0Zm3-3q1-6 7-6m-3 1q-6-2-9 1 7 4 9-1Z",
+  drinks: "M4 13q13-4 25 0-12 4-25 0Zm0 0q0 12 12 13t13-13m0 2q10-6 8 0t-10 6M2 25q17 6 33 0-16 10-33 0Zm9-15c5-5-4-5 2-8m3 8c5-5-2-5 2-8m4 8c4-5-2-5 1-7M8 17l3 5m1-4 2 4",
+  wine: "M12 2h16c1 7 4 16-8 17C8 18 11 9 12 2Zm-1 8q9 3 18 0-11-3-18 0Zm9 9v9m-8 1q8-2 16 0c-2 2-14 2-16 0Zm3-16 3 3m0-3 2 3m-7-10v2",
+  spirits: "M12 3h7v4l-1 1v6c6 4 8 14 2 15H9c-6-2-3-13 4-15V8l-1-1V3Zm1 4h6M9 19h12M7 25h16m-12-7 3-2m14-4h10q1 10-5 10t-5-10Zm0 4h10m-5 6v6m-4 1h8M14 10h3",
+};
+
 function DishList({ category, language }) {
   return <div className="rm-dishes">{category.items.map((item, index) => <article className="rm-dish" id={`rm-dish-${category.id}-${index}`} key={item.id || `${item.name}-${index}`}><div className="rm-dish-line"><h3>{item.name}</h3><span aria-hidden="true" /><strong>{price(item.price, language)}</strong></div>{item.description && <p>{item.description}</p>}</article>)}</div>;
 }
@@ -61,8 +77,31 @@ function DishList({ category, language }) {
 export default function RestaurantMenu({ categories, language, specialItems, specialStatus, allergy }) {
   const t = text[language] || text.cs;
   const contentRef = useRef(null);
+  const railRef = useRef(null);
   const [active, setActive] = useState(categories[0]?.id || "");
   const imageLabel = imageLabels[language] || imageLabels.cs;
+
+  // History may restore the scroll position while the shorter previous page
+  // is still mounted. Revisit the anchor once, leaving in-page jumps native.
+  useEffect(() => {
+    const { hash } = window.location;
+    if (!hash) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target?.closest(".rm-page")) return;
+    const frame = requestAnimationFrame(() => {
+      if (window.location.hash === hash) target.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    const link = rail.querySelector("[aria-current]");
+    if (!link || rail.scrollWidth <= rail.clientWidth) return;
+    const x = link.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    if (x >= 0 && x + link.offsetWidth <= rail.clientWidth) return;
+    rail.scrollTo({ left: rail.scrollLeft + x - (rail.clientWidth - link.offsetWidth) / 2 });
+  }, [active, language]);
 
   useEffect(() => {
     const elements = [...contentRef.current.querySelectorAll("[data-menu-category]")];
@@ -89,10 +128,21 @@ export default function RestaurantMenu({ categories, language, specialItems, spe
   return <div className="rm-page">
     <header className="rm-hero r-container">
       <div className="rm-hero-copy"><p className="r-eyebrow">La nostra cucina · {t.menu}</p><h1>{t.title[0]} <em>{t.title[1]}</em></h1><p className="rm-hero-intro">{t.intro}</p><a className="r-text-link" href="#rm-categories">{t.browse}<ArrowDown size={18} /></a>{newYearOpen() && <a className="r-text-link rm-new-year-link" href={routeHref("newYear", language)}>{(newYearCopy[language] || newYearCopy.cs).menuLink}<ArrowUpRight size={18} /></a>}</div>
-      <div className="rm-hero-art"><span className="rm-hero-circle" aria-hidden="true" /><img className="rm-hero-dish" src="/images/editorial-pizza-cutout-v3.webp" alt="Pizza · La Piccola Perla" width="1536" height="1024" fetchPriority="high" /><span className="rm-hero-signature" aria-hidden="true">Buon<br />appetito!</span><span className="rm-hero-caption">La nostra pizza.<br /><span>Fatta con passione.</span></span></div>
+      <div className="rm-hero-art"><span className="rm-linen" aria-hidden="true" /><img className="rm-hero-dish" src="/images/editorial-pizza-cutout-v3.webp" alt="Pizza · La Piccola Perla" width="1536" height="1024" fetchPriority="high" /><span className="rm-hero-signature" aria-hidden="true">Buon<br />appetito!</span><span className="rm-hero-caption">La nostra pizza.<br /><span>Fatta con passione.</span></span></div>
     </header>
     <MenuOffers language={language} specialItems={specialItems} specialStatus={specialStatus} />
-    <nav className="rm-category-bar" aria-label={t.categories} id="rm-categories"><div className="r-container">{categories.map((category) => <a key={category.id} href={`#r-category-${category.id}`} aria-current={active === category.id ? "location" : undefined} onClick={() => setActive(category.id)}>{category.label}</a>)}</div></nav>
+    <nav className="rm-category-bar" aria-label={t.categories} id="rm-categories">
+      <div className="r-container" ref={railRef}>
+        {categories.map((category) => (
+          <a key={category.id} href={`#r-category-${category.id}`} aria-current={active === category.id ? "location" : undefined} onClick={() => setActive(category.id)}>
+            <svg viewBox="0 0 40 32" width="36" height="29" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round">
+              <path d={engravings[category.id]} />
+            </svg>
+            {category.label}
+          </a>
+        ))}
+      </div>
+    </nav>
     <div className="rm-chapters r-container" ref={contentRef}>
       {categories.map((category, index) => {
         const featured = ["pasta", "pizza", "desserts"].includes(category.id);

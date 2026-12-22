@@ -1,0 +1,575 @@
+/* Inner pages share the engraved shell, candlelight and the paper of the menu. */
+.restaurant-site :is([data-page="gallery"],[data-page="daily"],[data-page="special"]) {
+  background: radial-gradient(ellipse 75% 840px at 48% 0, #402d1f99, transparent), var(--r-cellar);
+}
+.restaurant-site :is([data-page="gallery"],[data-page="daily"]) .r-page-heading {
+  background: none;
+  border: 0;
+  padding-bottom: 0;
+}
+.restaurant-site :is([data-page="gallery"],[data-page="contact"],[data-page="daily"],[data-page="privacy"]) .r-page-heading .r-container::before {
+  width: 105px;
+  height: 47px;
+  filter: brightness(1.48) saturate(.72);
+}
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"],[data-page="daily"],[data-page="privacy"]) .r-page-heading h1 {
+  margin-top: 16px;
+  font-size: clamp(50px, 7.3vw, 112px);
+  font-weight: 400;
+  line-height: .98;
+}
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"],[data-page="daily"]) .r-page-heading .r-container > p:last-child {
+  font-size: clamp(14px, 1.06vw, 16px);
+  text-wrap: balance;
+  line-height: 1.8;
+  color: #f0e5d6;
+}
+
+.restaurant-site :is([data-page="about"] .r-page-heading,[data-page="special"] .sp-intro) .r-eyebrow,
+.restaurant-site [data-page="daily"] .r-daily-aside .r-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: var(--r-gold);
+}
+.restaurant-site :is([data-page="about"] .r-page-heading,[data-page="special"] .sp-intro) .r-eyebrow::before,
+.restaurant-site [data-page="daily"] .r-daily-aside .r-eyebrow::before {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+
+/* Garnet damask, linen and gilding across the restaurant, album and address. */
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"]) {
+  --gilt: #e7c68d;
+  --engraved: #996535;
+  --folio: max(7vw, (100% - 1220px) / 2);
+  --damask: url("/images/interno-damasco.svg") center / 138px 154px,
+            radial-gradient(ellipse at 42% 5%, #9f2423, #711719 70%, #541011);
+  --linen: repeating-linear-gradient(45deg, #934b1005 0 1px, transparent 1px 3px),
+           repeating-linear-gradient(-45deg, #fffcf65e 0 1px, transparent 1px 3px),
+           radial-gradient(ellipse at 48% 16%, #fffaf0, #f8e6ce);
+}
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"]) .r-page-heading {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  border-bottom: 1px solid #c49255;
+  background: var(--damask);
+  background-blend-mode: soft-light, normal;
+}
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"]) .r-page-heading .r-eyebrow { color: #ffe4a8; }
+.restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"]) .r-page-heading .r-container > p:last-child { color: #fff3e1; }
+.restaurant-site :is([data-page="about"],[data-page="contact"]) > .r-section {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding-inline: var(--folio);
+}
+
+/* Fill exactly one screen with the navigation and the dining room. */
+.restaurant-site [data-page="about"] .r-page-heading-photo {
+  --inlay: clamp(13px, 1.65vw, 33px);
+  min-height: calc(100vh - var(--r-bar));
+  min-height: calc(100dvh - var(--r-bar));
+  padding-block: clamp(40px, 7svh, 100px);
+  background: #351c13;
+  text-align: center;
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo > img {
+  object-position: center 62%;
+  opacity: 1;
+  filter: saturate(1.13) sepia(.12);
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo::before,
+.restaurant-site [data-page="about"] .r-page-heading-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo::before {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 52% 85% at 50% 56%, #190802bb 10%, #1c08078c 52%, transparent 98%),
+    linear-gradient(180deg, #18080363, #2a0a040d 45%, #160603a6);
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo::after {
+  z-index: 2;
+  inset: var(--inlay);
+  border: 1px solid #fbe0ad69;
+  --corner: linear-gradient(#efcc92, #efcc92);
+  background:
+    var(--corner) left top, var(--corner) right top, var(--corner) right bottom, var(--corner) left bottom,
+    var(--corner) left top, var(--corner) right top, var(--corner) right bottom, var(--corner) left bottom;
+  background-size: 32px 1px, 32px 1px, 32px 1px, 32px 1px, 1px 32px, 1px 32px, 1px 32px, 1px 32px;
+  background-repeat: no-repeat;
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo .r-container {
+  z-index: 2;
+  width: 100%;
+  padding-inline: calc(var(--inlay) + 18px);
+  text-shadow: 0 3px 22px #210804aa;
+}
+.restaurant-site [data-page="about"] .r-page-heading-photo .r-container::before {
+  content: "";
+  display: block;
+  width: clamp(90px, 8.5vw, 140px);
+  aspect-ratio: 170/76;
+  margin: 0 auto 15px;
+  background: url("/images/conchiglia.svg") center/contain no-repeat;
+  filter: brightness(1.68) saturate(.72);
+}
+.restaurant-site [data-page="about"] .r-page-heading .r-eyebrow {
+  justify-content: center;
+  letter-spacing: .24em;
+}
+.restaurant-site [data-page="about"] .r-page-heading .r-eyebrow::after {
+  content: "";
+  width: 44px;
+  height: 1px;
+  background: currentColor;
+}
+.restaurant-site [data-page="about"] .r-page-heading h1 {
+  margin: clamp(22px, 2.3vw, 38px) auto 0;
+  max-width: none;
+  font-size: clamp(44px, min(8.7vw, 13svh), 154px);
+  letter-spacing: -.045em;
+  color: #fffaf0;
+  text-wrap: balance;
+}
+.restaurant-site [data-page="about"] .r-page-heading h1 em {
+  display: block;
+  font-weight: 400;
+  font-size: .94em;
+  color: #ffe3af;
+}
+.restaurant-site [data-page="about"] .r-page-heading .r-container > p:last-child {
+  max-width: 53ch;
+  margin: clamp(25px, 2.4vw, 40px) auto 0;
+  font-size: clamp(14px, 1.15vw, 18px);
+  color: #fffaf3;
+  text-shadow: 0 1px 5px #140400;
+}
+.restaurant-site [data-page="about"] .r-story::before,
+.restaurant-site [data-page="gallery"] .r-page-heading::before,
+.restaurant-site [data-page="gallery"] .r-page-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -15px;
+  right: -3.4%;
+  width: min(25vw, 398px);
+  aspect-ratio: 320 / 360;
+  background: url("/images/olivo.svg") center / contain no-repeat;
+  filter: brightness(2.12) saturate(.75);
+  opacity: .8;
+  transform-origin: 92% 6%;
+  pointer-events: none;
+}
+.restaurant-site [data-page="about"] .r-about-intro {
+  background: var(--linen);
+  padding-block: clamp(60px, 6vw, 98px) clamp(155px, 14.5vw, 255px);
+  column-gap: 6vw;
+  grid-template-columns: .9fr 1.1fr;
+  overflow: clip;
+}
+.restaurant-site [data-page="about"] .r-about-intro::before,
+.restaurant-site [data-page="contact"] .r-page-heading::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(158px, 21vw, 360px);
+  background: url("/images/perlova-engraving.svg") center bottom / auto 100% repeat-x;
+  pointer-events: none;
+}
+.restaurant-site [data-page="about"] .r-about-intro::before {
+  opacity: .72;
+  filter: brightness(.77);
+  mask-image: linear-gradient(transparent, black 44%);
+}
+.restaurant-site [data-page="about"] .r-about-intro > .r-eyebrow { margin-bottom: clamp(22px, 2vw, 36px); color: var(--r-wine); }
+.restaurant-site [data-page="about"] .r-about-intro h2 {
+  max-width: 12ch;
+  font: 400 clamp(58px, 6.05vw, 96px)/1.08 var(--r-script);
+  color: var(--r-wine);
+  letter-spacing: 0;
+  rotate: -4deg;
+}
+.restaurant-site [data-page="about"] .r-about-intro > div {
+  font-size: clamp(15px, 1.1vw, 17px);
+  line-height: 1.9;
+  text-wrap: pretty;
+}
+.restaurant-site [data-page="about"] .r-about-intro > div > p:first-child::first-letter {
+  float: left;
+  padding: .02em .08em 0 0;
+  font: 400 4.65em/.76 var(--r-serif);
+  color: var(--engraved);
+}
+.restaurant-site [data-page="about"] .r-story {
+  background: var(--damask);
+  background-blend-mode: soft-light, normal;
+  border-block: 1px solid var(--gilt);
+  padding-block: clamp(66px, 7vw, 118px);
+  color: var(--r-ivory);
+  overflow: clip;
+}
+.restaurant-site [data-page="about"] .r-story::before { width: min(21vw, 320px); opacity: .55; }
+.restaurant-site [data-page="about"] .r-story h2 {
+  font-size: clamp(50px, 5.65vw, 88px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--r-ivory);
+}
+.restaurant-site [data-page="about"] .r-story .r-eyebrow { color: var(--gilt); }
+.restaurant-site [data-page="about"] .r-story .r-section-intro { color: #fff2dd; max-width: 42ch; }
+.restaurant-site [data-page="about"] .r-story .r-button {
+  background: var(--gilt);
+  border-color: var(--gilt);
+  color: #561013;
+}
+.restaurant-site [data-page="about"] .r-story .r-button:hover { background: var(--r-ivory); }
+.restaurant-site [data-page="about"] .r-story :is(button,a):focus-visible { outline-color: var(--r-ivory); }
+.restaurant-site [data-page="about"] .r-carousel-photo,
+.restaurant-site [data-page="contact"] .r-contact-image {
+  border: 7px solid #fff9eb;
+  border-radius: 0;
+  outline: 1px solid #af7c40;
+  outline-offset: -5px;
+  box-shadow: 0 14px 36px #48090936, 0 5px 9px #3a09092e;
+}
+.restaurant-site [data-page="about"] .r-carousel-photo > img { aspect-ratio: 1.27; }
+.restaurant-site [data-page="about"] .r-photo-expand {
+  background: var(--r-wine-deep);
+  color: var(--r-ivory);
+}
+.restaurant-site [data-page="about"] .r-icon-button { border-color: var(--gilt); }
+.restaurant-site [data-page="about"] .r-icon-button:hover { background: var(--gilt); color: var(--r-wine-deep); }
+.restaurant-site [data-page="about"] .r-carousel-controls > span { font: italic 22px/1.2 var(--r-serif); }
+.restaurant-site [data-page="about"] .r-count-separator { width: 72px; background: var(--gilt); }
+
+/* An album on warm linen. Gold mounts hold each photograph above its caption. */
+.restaurant-site [data-page="gallery"] .r-page-heading {
+  padding-block: clamp(56px, 5vw, 94px) clamp(92px, 10.5vw, 165px);
+}
+.restaurant-site [data-page="gallery"] .r-page-heading::before {
+  right: auto;
+  left: -3.4%;
+  scale: -1 1;
+  transform-origin: center;
+}
+.restaurant-site [data-page="gallery"] .r-page-heading h1 {
+  margin-block: clamp(22px, 2.4vw, 40px) 0;
+  font: 400 clamp(88px, 10vw, 160px)/1.12 var(--r-script);
+  letter-spacing: 0;
+  rotate: -4deg;
+}
+.restaurant-site [data-page="gallery"] .r-page-heading + .r-section {
+  position: relative;
+  width: 100%;
+  padding: 0 var(--folio) clamp(72px, 7vw, 112px);
+  display: flow-root;
+  background: var(--linen);
+}
+.restaurant-site [data-page="gallery"] .r-page-heading + .r-section::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(9px, 2.3vw) 0;
+  border-inline: 1px solid #be904b66;
+  outline: 1px solid #be904b55;
+  outline-offset: 4px;
+  pointer-events: none;
+}
+.restaurant-site [data-page="gallery"] .r-gallery-grid {
+  display: grid;
+  columns: auto;
+  container-type: inline-size;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  margin-top: max(-100px, -7vw);
+  align-items: start;
+  gap: clamp(38px, 4vw, 65px) clamp(20px, 2.4vw, 42px);
+}
+.restaurant-site [data-page="gallery"] .r-gallery-photo {
+  --crop: 25cqw;
+  --mount: clamp(6px, .7vw, 12px);
+  grid-column: span 4;
+  margin: 0;
+  overflow: visible;
+  background: none;
+  box-shadow: none;
+}
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(8n+1) { grid-column: span 7; --crop: 38cqw; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(8n+2) { grid-column: span 5; --crop: 33cqw; margin-top: 5cqw; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(8n+3) { grid-column: span 3; --crop: 30cqw; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(8n+4) { grid-column: span 5; --crop: 30cqw; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(8n+5) { --crop: 30cqw; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(n) > img {
+  height: var(--crop);
+  aspect-ratio: auto;
+  transform: none;
+  outline: 1px solid #c09c60;
+  outline-offset: calc(3px - var(--mount));
+  border: var(--mount) solid #fffcf4;
+  box-shadow: 0 3px 4px #52240924, 0 12px 24px -8px #52240938;
+  transition: filter .5s ease, box-shadow .6s ease;
+}
+.restaurant-site [data-page="gallery"] .r-gallery-photo::before,
+.restaurant-site [data-page="gallery"] .r-gallery-photo::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  z-index: 1;
+  width: clamp(26px, 3.2vw, 55px);
+  aspect-ratio: 1;
+  background: url("/images/interno-angolo.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.restaurant-site [data-page="gallery"] .r-gallery-photo::after {
+  top: calc(var(--crop) + 1px);
+  left: auto;
+  right: -1px;
+  transform: translateY(-100%) rotate(180deg);
+}
+.restaurant-site [data-page="gallery"] .r-gallery-caption {
+  position: static;
+  align-items: center;
+  padding: 18px 0 0;
+  gap: 14px;
+  background: none;
+  color: var(--r-wine-deep);
+  font: italic 500 clamp(21px, 1.85vw, 28px)/1.18 var(--r-serif);
+}
+.restaurant-site [data-page="gallery"] .r-gallery-caption::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ad7a4061;
+}
+.restaurant-site [data-page="gallery"] .r-gallery-caption svg { order: 1; color: var(--r-wine); stroke-width: 1.4; }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:focus-visible { outline: 2px solid var(--r-wine); }
+.restaurant-site [data-page="gallery"] .r-gallery-photo:hover > img {
+  box-shadow: 0 6px 12px #56170c26, 0 23px 34px -18px #56170c52;
+  filter: brightness(1.055);
+}
+.restaurant-site [data-page="gallery"] .r-gallery-photo:hover .r-gallery-caption { color: var(--r-wine); }
+
+/* The city rises behind the address. Place the details and dining room on the table. */
+.restaurant-site [data-page="contact"] .r-page-heading {
+  padding-block: clamp(52px, 4vw, 85px) clamp(130px, 13vw, 210px);
+}
+.restaurant-site [data-page="contact"] .r-page-heading::after {
+  opacity: .88;
+  filter: brightness(1.34);
+  mask-image: radial-gradient(ellipse at 50% 0, transparent 12%, #0005 35%, black 70%);
+}
+.restaurant-site [data-page="contact"] .r-page-heading + .r-section {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: center;
+  padding: clamp(75px, 8vw, 145px) max(10vw, (100% - 1150px) / 2);
+  background: #edd4ac url("/images/tavola.webp") center / cover no-repeat;
+}
+.restaurant-site [data-page="contact"] .r-contact-large {
+  position: relative;
+  padding: clamp(34px, 4.4vw, 72px);
+  grid-template-columns: 1fr;
+  gap: 20px;
+  background: var(--linen);
+  border: 1px solid #b18146;
+  outline: 1px solid #b1814685;
+  outline-offset: -12px;
+  box-shadow: 0 4px 0 #e6c799, 0 5px 0 7px #681417, 0 21px 65px #42130669;
+}
+.restaurant-site [data-page="contact"] .r-contact-large > div {
+  position: relative;
+  padding-left: clamp(44px, 4vw, 64px);
+}
+.restaurant-site [data-page="contact"] .r-contact-large > div + div { border-top: 1px solid #bb8b535e; padding-top: 20px; }
+.restaurant-site [data-page="contact"] .r-contact-large > div > svg {
+  position: absolute;
+  color: var(--engraved);
+  stroke-width: 1.2;
+  left: 0;
+  top: 0;
+  width: clamp(27px, 2.5vw, 42px);
+  height: auto;
+}
+.restaurant-site [data-page="contact"] .r-contact-large > div + div > svg { top: 20px; }
+.restaurant-site [data-page="contact"] .r-contact-large .r-detail-label { color: var(--r-wine); margin-bottom: 5px; }
+.restaurant-site [data-page="contact"] .r-contact-large p:not(.r-detail-label),
+.restaurant-site [data-page="contact"] .r-contact-large .r-contact-phone {
+  font-size: clamp(24px, 2.45vw, 38px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+.restaurant-site [data-page="contact"] .r-contact-large .r-text-link { color: var(--r-wine); margin: 2px 0 -7px; }
+.restaurant-site [data-page="contact"] .r-contact-image {
+  height: clamp(440px, 38vw, 610px);
+  margin-left: -1.5vw;
+  rotate: 2.5deg;
+}
+.restaurant-site [data-page="contact"] .r-contact-image > img { object-position: center; }
+.restaurant-site [data-page="contact"] .r-contact-image > span {
+  background: #761519;
+  color: var(--r-ivory);
+  font: 400 clamp(19px, 1.8vw, 26px)/1.2 var(--r-serif);
+  box-shadow: 0 4px 10px #47160448;
+}
+.restaurant-site [data-page="contact"] .r-contact-image > span svg { color: var(--gilt); stroke-width: 1.4; }
+.restaurant-site [data-page="contact"] .r-contact-image:focus-visible { outline: 3px solid var(--r-wine); outline-offset: 3px; }
+
+@media (min-width: 761px) and (max-width: 980px) {
+  .restaurant-site [data-page="contact"] .r-page-heading + .r-section { padding-inline: 5%; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+}
+@media (max-width: 760px) {
+  .restaurant-site :is([data-page="about"],[data-page="gallery"],[data-page="contact"]) { --folio: max(24px, 6vw); }
+  .restaurant-site [data-page="about"] .r-page-heading-photo {
+    padding-block: clamp(30px, 6svh, 62px);
+  }
+  .restaurant-site [data-page="about"] .r-page-heading h1 { font-size: clamp(38px, 12.35vw, 81px); }
+  .restaurant-site [data-page="about"]:lang(cs) .r-page-heading h1 { font-size: clamp(42px, 14vw, 82px); }
+  .restaurant-site [data-page="about"] .r-page-heading .r-eyebrow { gap: 10px; font-size: 10px; }
+  .restaurant-site [data-page="about"] .r-page-heading-photo::before {
+    background: linear-gradient(#210a044d, #200803a6 30%, #170602b8 72%, #1706024f);
+  }
+  .restaurant-site [data-page="about"] .r-page-heading-photo > img { object-position: 54% center; }
+  .restaurant-site [data-page="about"] .r-about-intro { grid-template-columns: 1fr; padding-top: 45px; }
+  .restaurant-site [data-page="about"] .r-about-intro h2 { font-size: clamp(49px, 13vw, 68px); }
+  .restaurant-site [data-page="about"] .r-story { padding-block: 48px; }
+  .restaurant-site [data-page="about"] .r-story::before { top: auto; bottom: -14px; right: -12%; width: 36vw; opacity: .35; scale: 1 -1; }
+  .restaurant-site [data-page="gallery"] .r-page-heading::before,
+  .restaurant-site [data-page="gallery"] .r-page-heading::after { width: 34vw; top: -7px; }
+  .restaurant-site [data-page="gallery"] .r-gallery-grid { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 13px; margin-top: -52px; }
+  .restaurant-site [data-page="gallery"] .r-gallery-photo:nth-child(n) { grid-column: span 1; --crop: 50cqw; --mount: 5px; margin: 0; }
+  .restaurant-site [data-page="gallery"] .r-gallery-photo:is(:nth-child(8n+1),:nth-child(8n+6)) {
+    grid-column: span 2;
+    --crop: 66cqw;
+  }
+  .restaurant-site [data-page="gallery"] .r-gallery-caption { font-size: clamp(18px, 4.5vw, 23px); padding-top: 11px; gap: 4px; align-items: start; overflow-wrap: anywhere; }
+  .restaurant-site [data-page="gallery"] .r-gallery-caption::after { display: none; }
+  .restaurant-site [data-page="gallery"] .r-gallery-caption svg { width: 16px; }
+  .restaurant-site [data-page="contact"] .r-page-heading h1 { font-size: clamp(45px, 10.2vw, 64px); }
+  .restaurant-site [data-page="contact"] .r-page-heading::after { background-position: 76% bottom; }
+  .restaurant-site [data-page="contact"] .r-page-heading + .r-section {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: 72px var(--folio) 96px;
+    background-image: url("/images/tavola-verticale.webp");
+  }
+  .restaurant-site [data-page="contact"] .r-contact-large { width: min(98%, 430px); padding-inline: clamp(20px, 7vw, 42px); }
+  .restaurant-site [data-page="contact"] .r-contact-large > div { padding-left: 38px; }
+  .restaurant-site [data-page="contact"] .r-contact-image { width: min(97%, 450px); height: min(89vw, 408px); margin: -4px 0 0; }
+  .restaurant-site [data-page="contact"] .r-contact-image > span { inset: auto 10px 10px; max-width: none; padding: 11px; gap: 5px; justify-content: space-between; }
+}
+
+@media (max-height: 660px) {
+  .restaurant-site [data-page="about"] .r-page-heading-photo { padding-block: 29px; }
+  .restaurant-site [data-page="about"] .r-page-heading-photo .r-container::before { width: 76px; margin-bottom: 8px; }
+  .restaurant-site [data-page="about"] .r-page-heading h1,
+  .restaurant-site [data-page="about"] .r-page-heading .r-container > p:last-child { margin-top: 16px; }
+}
+@media (max-height: 490px) and (orientation: landscape) {
+  .restaurant-site [data-page="about"] .r-page-heading-photo { --inlay: 10px; padding-block: 17px; }
+  .restaurant-site [data-page="about"] .r-page-heading-photo .r-container::before { display: none; }
+  .restaurant-site [data-page="about"] .r-page-heading-photo .r-container h1 { font-size: min(7vw, 11svh); margin-top: 9px; }
+  .restaurant-site [data-page="about"] .r-page-heading .r-container > p:last-child { font-size: 13px; line-height: 1.5; margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant-site [data-page="gallery"] .r-page-heading::before,
+  .restaurant-site [data-page="gallery"] .r-page-heading::after,
+  .restaurant-site [data-page="about"] .r-story::before { animation: interno-breeze 9s ease-in-out infinite alternate; }
+  .restaurant-site [data-page="gallery"] .r-page-heading::before { animation-delay: -5s; }
+  .restaurant-site [data-page="contact"] .r-contact-image { transition: rotate .65s ease; }
+  .restaurant-site [data-page="contact"] .r-contact-image:hover { rotate: .75deg; }
+  .restaurant-site [data-page="gallery"] .r-gallery-photo { transition: translate .4s ease; }
+  .restaurant-site [data-page="gallery"] .r-gallery-photo:hover { translate: 0 -4px; }
+  @supports (animation-timeline: view()) {
+    .restaurant-site [data-page="about"] .r-about-intro::before,
+    .restaurant-site [data-page="contact"] .r-page-heading::after {
+      animation: interno-city linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes interno-breeze { from { transform: rotate(-2deg); } to { transform: rotate(3deg); } }
+@keyframes interno-city { from { translate: 0 18%; } to { translate: 0 0; } }
+
+/* The daily and seasonal menus use the same laid paper and copper rule. */
+.restaurant-site [data-page="special"] .sp-paper,
+.restaurant-site [data-page="daily"] .r-daily-paper {
+  border: 1px solid #b4946d;
+  background: #fffaf1;
+  color: var(--r-ink);
+  box-shadow: 0 24px 64px #0e070554;
+}
+.restaurant-site [data-page="special"] .sp-paper::before { border-color: #b4946d70; }
+.restaurant-site [data-page="daily"] .r-daily-paper { outline: 1px solid #b4946d70; outline-offset: -10px; }
+.restaurant-site [data-page="daily"] .r-daily-aside,
+.restaurant-site [data-page="special"] .sp-intro,
+.restaurant-site [data-page="special"] .sp-intro h1 { color: var(--r-ivory); }
+.restaurant-site [data-page="daily"] .r-daily-aside > p:last-child {
+  font: italic 400 clamp(34px, 3.6vw, 58px)/1.04 var(--r-serif);
+}
+.restaurant-site [data-page="daily"] .r-daily-heading {
+  color: var(--r-ink);
+  background: none;
+  padding-bottom: 8px;
+  text-align: center;
+}
+.restaurant-site [data-page="daily"] .r-daily-heading :is(.r-eyebrow,.r-daily-date,.r-daily-hours,h2) { color: var(--r-wine-deep); }
+.restaurant-site [data-page="daily"] .r-daily-heading h2 { font-size: clamp(34px, 4vw, 58px); font-weight: 400; }
+.restaurant-site [data-page="daily"] :is(.r-daily-date,.r-daily-hours) { justify-content: center; border-color: var(--r-line); }
+.restaurant-site [data-page="daily"] .r-daily-paper .r-menu-row :is(h3,.r-menu-price),
+.restaurant-site [data-page="special"] .sp-item :is(h2,strong) { font-weight: 500; }
+.restaurant-site [data-page="special"] .sp-page { padding-block: clamp(28px, 5vw, 90px) clamp(68px, 8vw, 114px); }
+.restaurant-site [data-page="special"] .sp-intro h1 { font-weight: 400; line-height: .96; }
+.restaurant-site [data-page="special"] .sp-description { color: #efe4d5; }
+.restaurant-site [data-page="special"] .sp-intro a { color: var(--r-gold); }
+.restaurant-site [data-page="special"] .sp-intro a:hover { color: var(--r-ivory); }
+.restaurant-site [data-page="special"] .sp-intro a:focus-visible { outline-color: var(--r-gold); }
+.restaurant-site [data-page="special"] .sp-dish {
+  margin-block: 24px 12px;
+  padding: 0 0 20px;
+  border-bottom: 1px solid var(--r-line);
+  border-radius: 0;
+  background: none;
+}
+.restaurant-site [data-page="special"] .sp-dish > img {
+  max-width: 100%;
+  margin-inline: auto;
+  transform: none;
+  filter: drop-shadow(0 21px 17px #100703a6);
+}
+.restaurant-site [data-page="special"] .sp-dish figcaption { background: none; padding: 20px 0 0; }
+.restaurant-site [data-page="special"] .sp-dish figcaption > span { color: var(--r-gold); font-size: 11px; }
+.restaurant-site [data-page="special"] .sp-dish figcaption > strong { font-size: clamp(25px, 2vw, 32px); }
+.restaurant-site [data-page="special"] .sp-dish figcaption > small,
+.restaurant-site [data-page="special"] .sp-allergy { font-size: 11px; }
+.restaurant-site [data-page="special"] .sp-paper-heading > p { font: italic 400 clamp(30px, 2.85vw, 44px)/1.2 var(--r-serif); }
+.restaurant-site [data-page="special"] .sp-botanical img { filter: sepia(.35); }
+.restaurant-site [data-page="special"] .sp-botanical-top { left: 0; top: 0; }
+.restaurant-site [data-page="special"] .sp-botanical-bottom { right: 0; bottom: 0; }
+
+/* Legal document. Keep the table, long-form copy and contents easy to scan. */
+.restaurant-site [data-page="privacy"] .r-page-heading { background: var(--r-cellar); }
+.restaurant-site [data-page="privacy"] .r-page-heading h1 { font-size: clamp(39px, 6vw, 96px); }
+.restaurant-site [data-page="privacy"] .privacy-overview-copy .privacy-lead {
+  font: italic 400 clamp(32px, 3.6vw, 53px)/1.1 var(--r-serif);
+}
+.restaurant-site [data-page="privacy"] .privacy-facts li::before { border-radius: 0; transform: rotate(45deg); background: #976739; }
+.restaurant-site [data-page="privacy"] .privacy-controller { border-left: 2px solid #bb9262; }
+.restaurant-site [data-page="privacy"] .privacy-document { font-size: 15px; }
+.restaurant-site [data-page="privacy"] .privacy-section h2 { font-size: clamp(34px, 3.2vw, 45px); font-weight: 500; }
+
+@media (max-width: 760px) {
+  .restaurant-site [data-page="daily"] .r-daily-heading { padding-top: 34px; }
+  .restaurant-site [data-page="special"] .sp-intro h1 { font-size: clamp(44px, 13.3vw, 58px); }
+  .restaurant-site [data-page="special"] .sp-botanical { width: 21%; height: 85px; }
+  .restaurant-site [data-page="special"] .sp-botanical-bottom { opacity: .3; }
+  .restaurant-site [data-page="special"] .sp-paper-heading > img { max-width: 68%; }
+}

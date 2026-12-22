@@ -1,0 +1,120 @@
+/* Around the original fork, leave the headline, links and captions free. */
+.restaurant-site .r-hero-garnish {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  user-select: none;
+}
+.restaurant-site .r-hero-garnish i {
+  position: absolute;
+  display: block;
+  width: var(--size);
+  aspect-ratio: 1;
+  background: url("/images/ingredienti.webp") var(--crop) / 200% 200% no-repeat;
+  filter: drop-shadow(4px 12px 9px #66351033);
+  rotate: var(--angle);
+}
+.restaurant-site .r-basil {
+  --crop: 0% 0%;
+  --size: clamp(135px, 13.5vw, 295px);
+  --angle: 8deg;
+  left: max(-2.6vw, (100% - 1840px) / 2);
+  top: 4%;
+}
+.restaurant-site .r-peperoncino {
+  --crop: 100% 0%;
+  --size: clamp(138px, 13.5vw, 270px);
+  --angle: 12deg;
+  right: max(-1.6vw, (100% - 1840px) / 2);
+  top: 3%;
+}
+.restaurant-site .r-basil-leaves {
+  --crop: 0% 100%;
+  --size: clamp(92px, 8.6vw, 165px);
+  --angle: 32deg;
+  right: max(8%, (100% - 1250px) / 2);
+  bottom: 10.5%;
+}
+.restaurant-site .r-pepper {
+  --crop: 100% 100%;
+  --angle: -32deg;
+  --size: clamp(105px, 8vw, 145px);
+  bottom: 13%;
+  left: max(18%, (100% - 984px) / 2);
+  filter: drop-shadow(1px 3px 2px #42150845);
+}
+.restaurant-site .r-pepper-fine {
+  --crop: 100% 100%;
+  --size: clamp(58px, 5.2vw, 85px);
+  --angle: 35deg;
+  top: 2.4%;
+  left: max(14%, (100% - 1310px) / 2);
+  filter: drop-shadow(1px 3px 2px #42150845);
+}
+.restaurant-site .r-hero-garnish::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 2% 12%,#f2ce8538,transparent 37%),
+              radial-gradient(ellipse at 94% 80%,#e7b46b33,transparent 36%);
+}
+.restaurant-site .r-hero .r-eyebrow::before, .restaurant-site .r-hero .r-eyebrow::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: clamp(40px,6.8vw,106px);
+  height: 7px;
+  margin-inline: 21px;
+  background: radial-gradient(circle at calc(100% - 4px) center, #ba8f51 2px, transparent 2.8px),
+              linear-gradient(90deg, transparent, #b78546) left center / calc(100% - 4px) 1px no-repeat;
+}
+.restaurant-site .r-hero .r-eyebrow::after { transform: scaleX(-1); }
+.restaurant-site .r-hero-halo::before, .restaurant-site .r-hero-halo::after {
+  content: "";
+  position: absolute;
+  inset: -4%;
+  border-radius: 50%;
+  border: 1px dashed #b8793e50;
+  pointer-events: none;
+}
+.restaurant-site .r-hero-halo::after {
+  inset: -1%;
+  border: none;
+  background: radial-gradient(circle at 8% 23%, #caa05e 3px, transparent 4px),
+              radial-gradient(circle at 91% 21%, #ba8b41 4px, transparent 5px),
+              radial-gradient(circle at 1% 51%, #ba8b41 2px, transparent 3px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .restaurant-site .r-hero-garnish i {
+    animation: r-garnish 9s ease-in-out infinite alternate;
+  }
+  .restaurant-site .r-hero-garnish i:nth-child(even) { animation-duration: 7s; animation-delay: -4s; }
+  .restaurant-site .r-hero-garnish i:nth-child(3) { animation-delay: -7s; }
+  .restaurant-site .r-hero-halo::after { animation: r-orbit 36s linear infinite; }
+  .restaurant-site .r-hero[data-motion="paused"] .r-hero-garnish i,
+  .restaurant-site .r-hero[data-motion="paused"] .r-hero-halo::after,
+  .restaurant-site .r-hero[data-in-view="false"] .r-hero-garnish i,
+  .restaurant-site .r-hero[data-in-view="false"] .r-hero-halo::after { animation-play-state: paused; }
+}
+@keyframes r-orbit { to { transform: rotate(360deg); } }
+@keyframes r-garnish { to { transform: translate(7px, -13px) rotate(9deg); } }
+@media (min-width: 761px) and (max-width: 1100px) {
+  .restaurant-site .r-basil { --size: 14vw; left: -3vw; top: 2%; }
+  .restaurant-site .r-peperoncino { --size: 14vw; right: -3vw; top: .8%; }
+  .restaurant-site .r-basil-leaves { right: 3%; bottom: 10%; }
+  .restaurant-site .r-pepper { left: 10%; bottom: 9%; }
+}
+@media (max-width: 760px) {
+  .restaurant-site .r-hero .r-eyebrow::before, .restaurant-site .r-hero .r-eyebrow::after { width: 23px; margin-inline: 9px; }
+  .restaurant-site .r-basil { --size: min(20vw,102px); left: -6.5vw; top: 6px; }
+  .restaurant-site .r-peperoncino { --size: min(21vw,106px); right: -6.4vw; top: 6px; }
+  .restaurant-site .r-basil-leaves { --size: min(15vw,80px); --angle: 14deg; right: -.5%; top: 58%; }
+  .restaurant-site .r-pepper { left: -1%; top: 55%; --size: min(15vw,76px); }
+  .restaurant-site .r-hero-garnish .r-pepper-fine { display: none; }
+  .restaurant-site .r-hero-halo::before { inset: 2%; }
+}
+@media (max-width: 370px) {
+  .restaurant-site .r-hero .r-eyebrow::before, .restaurant-site .r-hero .r-eyebrow::after { display: none; }
+  .restaurant-site .r-basil-leaves { top: 56%; }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 76" fill="none" stroke="#ad733c" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+  <g id="wing">
+    <path d="M85 65C66 62 37 53 37 37Q37 30 44 29Q39 18 51 18Q50 9 66 11Q69 3 79 7Q81 4 85 4"/>
+    <path d="M44 29Q53 46 78 61M51 18Q57 39 80 60M66 11Q68 35 82 59M79 7Q77 32 84 54"/>
+    <path d="M42 35Q45 44 58 51M50 27Q56 39 66 48M59 19Q63 30 70 40M72 14L75 31" stroke-width=".8"/>
+    <path d="M75 62Q64 68 62 64L58 57M82 65L74 71"/>
+    <path d="M6 48H30M32 46L34 48L32 50L30 48Z"/>
+  </g>
+  <use href="#wing" transform="translate(170 0) scale(-1 1)"/>
+  <path d="M85 5V52"/><circle cx="85" cy="58" r="10" fill="#fcf4e7"/>
+  <path d="M79 57Q80 52 85 52M88 64L90 62"/>
+</svg>

@@ -1,8 +1,9 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Phone, MapPin, Clock, CalendarDays, ChevronDown, Plus, Pause, Play } from "lucide-react";
 import { parseRoute, routeHref } from "./routes.js";
 import { applyPageSeo, getRedirectUrl } from "./seo.js";
 import { usePhotoDepth } from "./usePhotoDepth.js";
+import PhotoPointer from "./PhotoPointer.jsx";
 import GoogleReviews from "./GoogleReviews.jsx";
 import RestaurantMenu, { MenuOffers } from "./RestaurantMenu.jsx";
 import SpecialMenuPage from "./SpecialMenuPage.jsx";
@@ -17,6 +18,14 @@ import "@fontsource/manrope/500.css";
 import "@fontsource/manrope/600.css";
 import "@fontsource/manrope/700.css";
 import "./restaurant.css";
+import "./perla.css";
+import "./interior.css";
+import "./offerte.css";
+import "./dining.css";
+import "./accents.css";
+import "./motion.css";
+import Pecorino from "./Pecorino.jsx";
+import PageTransition from "./PageTransition.jsx";
 
 const BOOKING = "https://la-piccola-perla.choiceqr.com/menu/booking";
 const ORDER = "https://order.lapiccolaperla.cz/";
@@ -45,13 +54,30 @@ function Picture({ photo, className = "", eager = false, thumbnail = false, ...p
   return <img className={className} src={thumbnail ? photo.thumbSrc || photo.src : photo.src} alt={photo.title || "La Piccola Perla"} loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} decoding="async" {...props} />;
 }
 
+function AboutCover({ t, language, photo }) {
+  // Break the existing headline before the verb in each language.
+  const words = t.tableTitle.split(" ");
+  const verb = language === "it" ? 3 : 2;
+  return <header className="r-page-heading r-page-heading-photo">
+    <Picture photo={photo} eager />
+    <div className="r-room-light" aria-hidden="true" />
+    <div className="r-portone" aria-hidden="true"><div /><div /></div>
+    <div className="r-container">
+      <p className="r-eyebrow">La Piccola Perla</p>
+      <h1><span>{words.slice(0, verb).join(" ")}</span> <em>{words.slice(verb).join(" ")}</em></h1>
+      <p>{t.tableText}</p>
+    </div>
+    <span className="r-room-pearl" aria-hidden="true" />
+  </header>;
+}
+
 function SectionHeading({ kicker, title, text, centered = false }) {
   return <div className={`r-section-heading${centered ? " r-centered" : ""}`}><p className="r-eyebrow">{kicker}</p><h2>{title}</h2>{text && <p className="r-section-intro">{text}</p>}</div>;
 }
 
 function Booking({ t, photo }) {
   return <section className="r-booking r-booking-editorial" aria-labelledby="r-booking-heading">
-    <div className="r-booking-visual"><Picture photo={photo} className="r-booking-photo" /></div>
+    <div className="r-booking-visual" data-depth><Picture photo={photo} className="r-booking-photo" /></div>
     <div className="r-booking-inner"><p className="r-eyebrow">{t.bookingKicker}</p><h2 id="r-booking-heading">{t.bookingTitle}</h2><p>{t.bookingText}</p><div className="r-actions"><a className="r-button r-button-light" href={BOOKING} target="_blank" rel="noopener noreferrer">{t.reserve}<ArrowUpRight size={18} /></a><a className="r-phone-link" href="tel:+420224282537"><Phone size={17} />+420 224 282 537</a></div></div>
   </section>;
 }
@@ -61,7 +87,7 @@ function PhotoCarousel({ photos, t, openPhoto }) {
   const selection = photos;
   const active = selection[index % Math.max(selection.length, 1)];
   if (!active) return null;
-  return <div className="r-carousel" aria-roledescription="carousel" aria-label={t.galleryTitle}><button className="r-carousel-photo" onClick={() => openPhoto(active)} aria-label={`${t.enlarge}: ${active.title}`}><Picture photo={active} /><span className="r-photo-expand"><Plus size={20} /></span></button><div className="r-carousel-controls"><span aria-live="polite">{String(index + 1).padStart(2, "0")}<span className="r-count-separator" />{String(selection.length).padStart(2, "0")}</span><div><button className="r-icon-button" aria-label={t.previous} onClick={() => setIndex((value) => (value - 1 + selection.length) % selection.length)}><ArrowLeft size={19} /></button><button className="r-icon-button" aria-label={t.next} onClick={() => setIndex((value) => (value + 1) % selection.length)}><ArrowRight size={19} /></button></div></div></div>;
+  return <div className="r-carousel" aria-roledescription="carousel" aria-label={t.galleryTitle}><button className="r-carousel-photo" onClick={() => openPhoto(active)} aria-label={`${t.enlarge}: ${active.title}`}><Picture key={active.file} photo={active} /><span className="r-photo-expand"><Plus size={20} /></span></button><div className="r-carousel-controls"><span aria-live="polite">{String(index + 1).padStart(2, "0")}<span className="r-count-separator" />{String(selection.length).padStart(2, "0")}</span><div><button className="r-icon-button" aria-label={t.previous} onClick={() => setIndex((value) => (value - 1 + selection.length) % selection.length)}><ArrowLeft size={19} /></button><button className="r-icon-button" aria-label={t.next} onClick={() => setIndex((value) => (value + 1) % selection.length)}><ArrowRight size={19} /></button></div></div></div>;
 }
 
 function GalleryGrid({ photos, t, openPhoto, compact = false }) {
@@ -207,7 +233,7 @@ export default function RestaurantSite({ language = "cs", initialPath, copy = {}
   };
 
   return <div ref={siteRef} className="restaurant-site" onClick={navigate}>
-    <NewYearInvitation language={activeLanguage} eligible={showNewYear && !["newYear", "privacy", "notFound"].includes(route.page)} />
+    {route.page !== "home" && <NewYearInvitation language={activeLanguage} eligible={showNewYear && !["newYear", "privacy", "notFound"].includes(route.page)} />}
     <a className="r-skip-link" href="#r-main">{t.skip}</a>
     <header className={`r-header${mobileOpen ? " is-menu-open" : ""}`} onBlur={event => {
       if (mobileOpen && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setMobileOpen(false);
@@ -218,13 +244,17 @@ export default function RestaurantSite({ language = "cs", initialPath, copy = {}
         <a className="r-nav-booking" href={BOOKING} target="_blank" rel="noopener noreferrer">{t.reserve}<ArrowUpRight size={17} aria-hidden="true" /></a>
         <a className="r-nav-order" href={ORDER} target="_blank" rel="noopener noreferrer">{copy.reservationBlock.order}<ArrowUpRight size={17} aria-hidden="true" /></a>
       </nav>
-      <div className="r-header-actions"><div className="r-languages" aria-label={t.language}>{["cs", "en", "it", "de"].map((code) => <a key={code} href={routeHref(route.page === "daily" && code !== "cs" ? "menu" : route.page, code)} lang={code} aria-label={{ cs: "Čeština", en: "English", it: "Italiano", de: "Deutsch" }[code]} aria-current={activeLanguage === code ? "true" : undefined}>{code === "cs" ? "CZ" : code.toUpperCase()}</a>)}</div><a className="r-button r-header-booking" href={BOOKING} target="_blank" rel="noopener noreferrer">{t.reserve}<ArrowUpRight size={16} /></a><button ref={menuToggleRef} className="r-mobile-toggle r-icon-button" aria-label={mobileOpen ? t.close : t.open} aria-expanded={mobileOpen} aria-controls="r-navigation" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X /> : <Menu />}</button></div>
+      <div className="r-header-actions"><div className="r-languages" aria-label={t.language}>{["cs", "en", "it", "de"].map((code) => <a key={code} href={routeHref(route.page === "daily" && code !== "cs" ? "menu" : route.page, code)} lang={code} id={`r-lang-${code}`} aria-labelledby={`r-code-${code} r-lang-${code}`} aria-label={{ cs: "Čeština", en: "English", it: "Italiano", de: "Deutsch" }[code]} aria-current={activeLanguage === code ? "true" : undefined}><span id={`r-code-${code}`}>{code === "cs" ? "CZ" : code.toUpperCase()}</span></a>)}</div><a className="r-button r-header-booking" href={BOOKING} target="_blank" rel="noopener noreferrer">{t.reserve}<ArrowUpRight size={16} /></a><button ref={menuToggleRef} className="r-mobile-toggle r-icon-button" aria-label={mobileOpen ? t.close : t.open} aria-expanded={mobileOpen} aria-controls="r-navigation" onClick={() => setMobileOpen(!mobileOpen)}>{mobileOpen ? <X /> : <Menu />}</button></div>
     </header>
     {mobileOpen && <button type="button" className="r-nav-backdrop" tabIndex={-1} aria-label={t.close} onPointerDown={event => event.preventDefault()} onClick={closeMobileMenu} />}
 
-    <main id="r-main" ref={mainRef} tabIndex={-1}>
+    <main id="r-main" data-page={route.page} ref={mainRef} tabIndex={-1}>
       {route.page === "home" ? <>
         <section className="r-hero r-hero-editorial" aria-labelledby="r-hero-title" data-motion={heroMotionPaused ? "paused" : "playing"}>
+          <div className="r-hero-garnish" aria-hidden="true">
+            <i className="r-basil" /><i className="r-peperoncino" /><i className="r-basil-leaves" />
+            <i className="r-pepper" /><i className="r-pepper-fine" />
+          </div>
           <div className="r-hero-inner r-container">
             <div className="r-hero-copy">
               <p className="r-eyebrow">{t.heroKicker}</p>
@@ -242,37 +272,53 @@ export default function RestaurantSite({ language = "cs", initialPath, copy = {}
             </div>
             <div className="r-hero-visual r-hero-depth" data-depth>
               <div className="r-hero-halo" aria-hidden="true"><img src="/images/hero-halo.svg" width="480" height="480" alt="" /></div>
+              <Pecorino paused={heroMotionPaused} />
               <div className="r-hero-fork-plane"><img className="r-hero-fork" src="/images/luxury-fork-amatriciana-v2.webp" width="1024" height="1536" alt={{ cs: "Vidlička s těstovinami amatriciana", en: "A fork of amatriciana pasta", it: "Una forchetta di pasta all’amatriciana", de: "Eine Gabel Pasta all’amatriciana" }[activeLanguage]} loading="eager" fetchPriority="high" decoding="async" /></div>
             </div>
             <div className="r-hero-side"><svg className="r-hero-note-line" viewBox="0 0 150 60" fill="none" aria-hidden="true"><path pathLength="1" d="M145 8C117 47 61 52 7 23M7 23L24 22M7 23L15 39" /></svg><div className="r-hero-detail"><span>AMATRICIANA</span><p>La dolce vita.</p></div></div>
           </div>
           <div className="r-hero-bottom r-container"><span>Perlová 412/1 · Praha 1</span><a href="#r-home-menu">{t.discover}<ChevronDown size={18} /></a><div className="r-hero-bottom-end"><span>11:00 — 23:00</span><button className="r-hero-motion-toggle" type="button" onClick={() => setHeroMotionPaused((paused) => !paused)} aria-pressed={heroMotionPaused} aria-label={{ cs: "Pozastavit animace", en: "Pause animations", it: "Metti in pausa le animazioni", de: "Animationen pausieren" }[activeLanguage]}>{heroMotionPaused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}</button></div></div>
         </section>
-        <MenuOffers language={activeLanguage} specialItems={specialItems} specialStatus={specialStatus} home />
-        {showNewYear && <NewYearPromotion language={activeLanguage} />}
-        <section className="r-editorial-story"><div className="r-editorial-story-inner r-container"><div className="r-editorial-story-copy"><SectionHeading kicker={t.welcome} title={t.intro} text={t.introText} /><a className="r-text-link" href={href("about")}>{t.story}<ArrowUpRight size={19} /></a><span className="r-story-signature">La dolce vita.</span></div><div className="r-editorial-story-image"><PhotoCarousel photos={homeStoryPhotos} t={t} openPhoto={setActivePhoto} /></div></div></section>
+        <div className="r-tavola" data-depth>
+          <div className="r-cloth" aria-hidden="true" />
+          <MenuOffers language={activeLanguage} specialItems={specialItems} specialStatus={specialStatus} home />
+        </div>
+        {showNewYear && <div className="r-season r-container">
+          <NewYearInvitation language={activeLanguage} eligible inline />
+          <NewYearPromotion language={activeLanguage} />
+        </div>}
+        <section className="r-editorial-story"><div className="r-skyline" aria-hidden="true" data-depth /><div className="r-editorial-story-inner r-container"><div className="r-editorial-story-copy"><SectionHeading kicker={t.welcome} title={t.intro} text={t.introText} /><a className="r-text-link" href={href("about")}>{t.story}<ArrowUpRight size={19} /></a><span className="r-story-signature">La dolce vita.</span></div><div className="r-editorial-story-image"><PhotoCarousel photos={homeStoryPhotos} t={t} openPhoto={setActivePhoto} /></div></div></section>
         <section className="r-kitchen r-container r-section">
+          <div className="r-olivo" aria-hidden="true" data-depth />
           <div className="r-heading-row"><SectionHeading kicker="Fatto con amore" title={t.kitchenTitle} text={t.foodText} /><a className="r-text-link" href={href("menu")}>{t.all}<ArrowUpRight size={19} /></a></div>
           <div className="r-food-composition">
             {[
-              { file: "1.webp", name: "Pizza.", kind: "pizza", src: "/images/editorial-pizza-cutout-v3.webp" },
-              { file: "4.webp", name: "Pasta.", kind: "pasta", src: "/images/tuscany-pasta-cutout-v1.webp" },
-              { file: "_DSR0090.webp", name: "Dolce.", kind: "dolce", src: "/images/editorial-dessert-cutout-v3.webp" },
-            ].map(({ file, name, kind, src }, index) => {
-              const photo = { ...findPhoto(file), src, thumbSrc: src };
-              return <button className={`r-food-piece r-food-${kind}`} data-depth key={file} onClick={() => setActivePhoto(photo)} aria-label={`${t.enlarge}: ${photo.title}`}>
-                <span className="r-food-stage"><img src={src} width="1536" height="1024" alt={photo.title} loading="lazy" decoding="async" /><span className="r-photo-expand"><Plus size={20} /></span></span>
-                <span className="r-food-caption"><span className="r-food-number">{String(index + 1).padStart(2, "0")}</span><span className="r-food-name">{name}</span><span className="r-food-description">{photo.title}</span><ArrowUpRight size={22} strokeWidth={1.3} /></span>
+              { file: "1.webp", name: "Pizza.", kind: "pizza" },
+              { file: "4.webp", name: "Pasta.", kind: "pasta" },
+              { file: "_DSR0090.webp", name: "Dolce.", kind: "dolce" },
+            ].map(({ file, name, kind }, index) => {
+              const photo = findPhoto(file);
+              return <button className={`r-food-piece r-food-${kind}`} data-depth key={file} aria-labelledby={`r-caption-${kind}`} aria-description={t.enlarge} onClick={() => setActivePhoto(photo)} aria-label={`${t.enlarge}: ${photo.title}`}>
+                <span className="r-food-stage"><Picture photo={photo} /></span>
+                <span className="r-food-caption" id={`r-caption-${kind}`}><span className="r-food-number">{String(index + 1).padStart(2, "0")}</span><span className="r-food-name">{name}</span><span className="r-food-description">{photo.title}</span><ArrowUpRight size={22} strokeWidth={1.3} /></span>
               </button>;
             })}
           </div>
         </section>
         <section className="r-gallery-section r-section"><div className="r-container r-heading-row"><SectionHeading kicker="La Piccola Perla" title={t.galleryTitle} /><a className="r-text-link" href={href("gallery")}>{t.galleryLink}<ArrowUpRight size={18} /></a></div><div className="r-container"><GalleryGrid photos={selectedGallery} t={t} openPhoto={setActivePhoto} compact /></div></section>
-        <GoogleReviews language={activeLanguage} /><Booking t={t} photo={findPhoto("_DSR0014.webp")} />
+        <GoogleReviews language={activeLanguage} />
+        <Booking t={t} photo={{ ...findPhoto("_DSR0014.webp"), src: "/images/sera.webp" }} />
       </> : route.page === "newYear" ? (
         <NewYearPage language={activeLanguage} allergy={copy.menu?.allergy || t.allergy} showReservation={showNewYear} />
       ) : <>
-        {!["menu", "special"].includes(route.page) && <header className={`r-page-heading${route.page === "about" ? " r-page-heading-photo" : ""}`}>{route.page === "about" && <Picture photo={findPhoto("_DSR0023.webp")} eager />}<div className="r-container"><p className="r-eyebrow">{route.page === "menu" ? "La nostra cucina" : route.page === "daily" ? "Buon appetito" : route.page === "special" ? "Qualcosa di speciale" : "La Piccola Perla"}</p><h1>{route.page === "contact" ? t.contactTitle : route.page === "about" ? t.tableTitle : t.pages[route.page]}</h1>{route.page !== "privacy" && <p>{route.page === "menu" ? t.menuIntro : route.page === "gallery" ? t.galleryIntro : route.page === "contact" ? t.contactText : route.page === "special" ? t.specialIntro : route.page === "daily" ? t.dailyNote : route.page === "notFound" ? t.notFoundText : t.tableText}</p>}</div></header>}
+        {route.page === "about" && <AboutCover t={t} language={activeLanguage} photo={findPhoto("_DSR0023.webp")} />}
+        {!["menu", "special", "about"].includes(route.page) && <header className="r-page-heading">
+          <div className="r-container">
+            <p className="r-eyebrow">{route.page === "daily" ? "Buon appetito" : "La Piccola Perla"}</p>
+            <h1>{route.page === "contact" ? t.contactTitle : t.pages[route.page]}</h1>
+            {route.page !== "privacy" && <p>{route.page === "gallery" ? t.galleryIntro : route.page === "contact" ? t.contactText : route.page === "daily" ? t.dailyNote : route.page === "notFound" ? t.notFoundText : t.tableText}</p>}
+          </div>
+        </header>}
         {route.page === "menu" && <RestaurantMenu categories={menuCategories} language={activeLanguage} specialItems={specialItems} specialStatus={specialStatus} allergy={copy.menu?.allergy || t.allergy} />}
         {route.page === "daily" && <DailyMenu items={dailyItems} status={dailyStatus} today={today} t={UI.cs} language="cs" photo={findPhoto("6.webp")} />}
         {route.page === "special" && <SpecialMenuPage items={specialItems} status={specialStatus} language={activeLanguage} allergy={copy.menu?.allergy || t.allergy} />}
@@ -297,10 +343,12 @@ export default function RestaurantSite({ language = "cs", initialPath, copy = {}
       </div>
     </div></footer>
 
+    <PhotoPointer siteRef={siteRef} page={route.page} />
+    <PageTransition destination={route.page + "/" + activeLanguage} />
     <CookiePrivacy language={activeLanguage} pathname={routeHref(route.page, activeLanguage)} detailsOpen={cookieDetailsOpen} onOpenDetails={() => setCookieDetailsOpen(true)} onCloseDetails={() => setCookieDetailsOpen(false)} hideNotice={route.page === "privacy"} />
 
     <dialog ref={dialogRef} className="r-lightbox" aria-label={t.pages.gallery} onCancel={(event) => { event.preventDefault(); setActivePhoto(null); }} onClose={() => setActivePhoto(null)} onClick={(event) => { if (event.target === event.currentTarget) setActivePhoto(null); }} onKeyDown={(event) => { if (event.key === "ArrowLeft") { event.preventDefault(); nextPhoto(-1); } if (event.key === "ArrowRight") { event.preventDefault(); nextPhoto(1); } }}>
-      {activePhoto && <><button className="r-lightbox-close r-icon-button" aria-label={t.close} onClick={() => setActivePhoto(null)} autoFocus><X size={24} /></button><button className="r-lightbox-prev r-icon-button" aria-label={t.previous} onClick={() => nextPhoto(-1)}><ArrowLeft /></button><figure><Picture photo={activePhoto} eager /><figcaption>{activePhoto.title}<span>{lightboxPhotos.findIndex((photo) => photo.file === activePhoto.file) + 1} / {lightboxPhotos.length}</span></figcaption></figure><button className="r-lightbox-next r-icon-button" aria-label={t.next} onClick={() => nextPhoto(1)}><ArrowRight /></button></>}
+      {activePhoto && <><button className="r-lightbox-close r-icon-button" aria-label={t.close} onClick={() => setActivePhoto(null)} autoFocus><X size={24} /></button><button className="r-lightbox-prev r-icon-button" aria-label={t.previous} onClick={() => nextPhoto(-1)}><ArrowLeft /></button><figure key={activePhoto.file || activePhoto.src}><Picture photo={activePhoto} eager /><figcaption>{activePhoto.title}<span>{lightboxPhotos.findIndex((photo) => photo.file === activePhoto.file) + 1} / {lightboxPhotos.length}</span></figcaption></figure><button className="r-lightbox-next r-icon-button" aria-label={t.next} onClick={() => nextPhoto(1)}><ArrowRight /></button></>}
     </dialog>
   </div>;
 }

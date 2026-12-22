@@ -1,0 +1,389 @@
+/* Keep the native scroll position and all anchors. Browsers without view
+   timelines and readers who prefer less motion see the final composition. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) and (animation-range: cover 0% cover 25%) {
+    /* A bead of light travels along the lower edge of the masthead. */
+    .restaurant-site .r-header::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 -1px;
+      height: 2px;
+      pointer-events: none;
+      background: linear-gradient(90deg, #781318 0%, #b98a4f 75%, #e1b671 97%, #ffedc8 99%, #a46827);
+      transform-origin: left;
+      animation: perla-thread linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    /* Separate the ingredients and turn the platter as the menus enter. */
+    .restaurant-site .r-hero { view-timeline-name: --pasta; view-timeline-inset: 0; }
+    .restaurant-site .r-hero[data-motion="playing"] .r-hero-garnish {
+      animation: perla-scatter linear both;
+      animation-timeline: --pasta;
+      animation-range: exit 0% exit 90%;
+    }
+    .restaurant-site .rm-hero { view-timeline-name: --pizza; view-timeline-inset: 0; }
+    .restaurant-site .rm-hero-art {
+      animation: perla-serve linear both;
+      animation-timeline: --pizza;
+      animation-range: exit 0% exit 90%;
+    }
+
+    .restaurant-site .r-page-heading-photo { view-timeline-name: --room; view-timeline-inset: var(--r-bar) 0; }
+    .restaurant-site .r-page-heading-photo > img {
+      animation: perla-approach 2.8s var(--arrival) backwards, perla-room linear both;
+      animation-timeline: auto, --room;
+      animation-range: normal, exit 0% exit 100%;
+    }
+    .restaurant-site .r-page-heading-photo::before {
+      animation: perla-daylight linear both;
+      animation-timeline: --room;
+      animation-range: exit 0% exit 65%;
+    }
+    .restaurant-site .r-page-heading-photo .r-container {
+      animation: perla-pass linear both;
+      animation-timeline: --room;
+      animation-range: exit 0% exit 56%;
+    }
+
+    /* Short staggered movements run in both directions. Keep text readable
+       even if the visitor stops mid-entrance or follows an anchor. */
+    .restaurant-site :is(.r-heading-row, .r-editorial-story-copy, .r-story-copy,
+      .r-about-intro > *, .r-reviews-heading, .r-reviews-carousel, .r-booking-inner,
+      .r-contact-large > div, .sp-item, .r-daily-paper .r-menu-row) {
+      animation: perla-lift cubic-bezier(.18,.62,.28,1) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 24%;
+    }
+    .restaurant-site :is(.r-gallery-photo, .r-editorial-story-image, .r-story .r-carousel, .r-contact-image) {
+      animation: perla-print cubic-bezier(.19,.62,.35,1) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover var(--settle, 29%);
+    }
+    .restaurant-site .r-gallery-photo:nth-child(3n+2), .restaurant-site .r-food-pasta { --settle: 34%; }
+    .restaurant-site .r-gallery-photo:nth-child(3n), .restaurant-site .r-food-dolce { --settle: 39%; }
+    .restaurant-site .r-food-piece {
+      animation: perla-unveil cubic-bezier(.14,.55,.31,1) backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover var(--settle, 28%);
+    }
+    .restaurant-site :is(.r-carousel-photo, .r-gallery-compact .r-gallery-photo, .r-contact-image) > img {
+      animation: perla-lens linear both;
+      animation-timeline: view();
+      animation-range: cover;
+    }
+    .restaurant-site .r-editorial-story .r-story-signature {
+      width: fit-content;
+      animation: perla-sign linear backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 13%;
+    }
+    .restaurant-site .r-booking::after,
+    .restaurant-site .r-editorial-story-image::before,
+    .restaurant-site .r-kitchen .r-food-composition::after {
+      animation: perla-etch ease-out backwards;
+      animation-timeline: view();
+      animation-range: cover 0% cover 32%;
+    }
+    .restaurant-site :is(.r-food-piece, .r-gallery-photo, .r-contact-image, .r-reviews-carousel,
+      .r-editorial-story-image, .r-story .r-carousel, .r-booking-inner):focus-within {
+      animation: none;
+    }
+  }
+}
+
+@keyframes perla-scatter { to { scale: 1.3; } }
+@keyframes perla-serve { to { rotate: 10deg; scale: .88; translate: 0 -7%; } }
+@keyframes perla-focus {
+  from { opacity: 0; translate: 0 25px; }
+}
+@keyframes perla-thread {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes perla-room {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(52%) scale(1.36); }
+}
+@keyframes perla-daylight { to { opacity: .48; } }
+@keyframes perla-pass {
+  0% { opacity: 1; }
+  26% { opacity: .96; }
+  100% { opacity: 0; transform: translateY(-12%) scale(1.12); }
+}
+@keyframes perla-lift {
+  from { opacity: .54; translate: 0 min(4.5svh, 42px); }
+}
+@keyframes perla-print {
+  from { opacity: .28; transform: translateY(min(10svh, 94px)) scale(.89); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes perla-unveil {
+  from { clip-path: inset(24% 14% 15%); opacity: .36; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+@keyframes perla-lens {
+  from { scale: 1.12; translate: 0 -4%; }
+  to { scale: 1.08; translate: 0 3%; }
+}
+@keyframes perla-sign {
+  from { clip-path: inset(-30% 105% -30% -20%); }
+  to { clip-path: inset(-30% -20%); }
+}
+@keyframes perla-etch {
+  from { clip-path: inset(0 50%); }
+  to { clip-path: inset(-10%); }
+}
+
+/* The two halves of the door share a vanishing point. All these elements
+   are decoration, so a short viewport or reduced motion needs no overlay. */
+.restaurant-site .r-portone,
+.restaurant-site .r-room-light { display: none; }
+.restaurant-site .r-page-heading-photo h1 > span { display: block; }
+.restaurant-site .r-room-pearl {
+  position: absolute;
+  z-index: 3;
+  bottom: var(--inlay);
+  left: 50%;
+  height: clamp(42px, 8svh, 84px);
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(transparent, #f8d59b);
+}
+.restaurant-site .r-room-pearl::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -5px;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 26%, white 5%, #ffebca 34%, #bc8849 78%);
+  box-shadow: 0 0 0 3px #371506, 0 0 0 4px #d6ae77, 0 0 19px #ffd385;
+}
+@media (max-height: 660px) {
+  .restaurant-site .r-room-pearl { height: 1px; }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* If the seasonal invitation opens on first arrival, let the guest
+     dismiss it before the entrance plays. */
+  .restaurant-site .r-new-year-dialog[open] ~ main .r-page-heading-photo :is(
+    .r-portone, .r-portone > div, img, .r-room-pearl, .r-eyebrow, h1 > *, .r-container > p
+  ),
+  .restaurant-site .r-new-year-dialog[open] ~ main .r-page-heading-photo::after,
+  .restaurant-site .r-new-year-dialog[open] ~ main .r-page-heading-photo .r-container::before,
+  .restaurant-site .r-new-year-dialog[open] ~ main .r-page-heading-photo .r-room-pearl::after {
+    animation-play-state: paused;
+  }
+  .restaurant-site .r-portone {
+    display: flex;
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    perspective: max(750px, 100vw);
+    pointer-events: none;
+    visibility: hidden;
+    animation: perla-threshold 1.65s step-end backwards;
+  }
+  .restaurant-site .r-portone > div {
+    --hinge: 1;
+    --rail: clamp(26px, 4vw, 78px);
+    position: relative;
+    width: 50%;
+    transform-origin: left center;
+    background:
+      linear-gradient(95deg, #13040091, transparent 56%, #f7944019 82%, #20010191),
+      linear-gradient(180deg, #280907, #61150f 32%, #4f110d 68%, #260804);
+    box-shadow: 2px 0 #f6d69d, 6px 0 #572e15, 11px 0 40px 8px #17020080;
+    animation: perla-open 1.65s cubic-bezier(.44,.07,.37,1) both;
+  }
+  .restaurant-site .r-portone > div:last-child {
+    --hinge: -1;
+    transform-origin: right center;
+    box-shadow: -2px 0 #f6d69d, -6px 0 #572e15, -11px 0 40px 8px #17020080;
+  }
+  .restaurant-site .r-portone > div::before {
+    content: "";
+    position: absolute;
+    inset: var(--rail);
+    border: 1px solid #deb577;
+    outline: 1px solid #deb57782;
+    outline-offset: 6px;
+    background: var(--damask);
+    background-blend-mode: soft-light, normal;
+    box-shadow: inset 0 12px 28px #240503b3, 0 0 0 10px #40100c, 0 0 0 11px #efa7424d, 0 -12px 18px #27030075;
+  }
+  .restaurant-site .r-portone > div::after {
+    content: "";
+    position: absolute;
+    inset: 40% calc(var(--rail) * .46) 40% auto;
+    width: clamp(6px, .7vw, 14px);
+    border-radius: 10px;
+    background: linear-gradient(90deg, #845229, #f3cb8b 24%, #fff7cd 39%, #b68142 69%, #603413 88%, #cf9a50);
+    box-shadow: 0 -6px #9d662f, 0 6px #9d662f, -5px 5px 10px 1px #200604cc;
+  }
+  .restaurant-site .r-portone > div:last-child::after {
+    left: calc(var(--rail) * .46);
+    right: auto;
+  }
+
+  .restaurant-site .r-page-heading-photo { --arrival: cubic-bezier(.16,.76,.25,1); }
+  .restaurant-site .r-page-heading-photo > img {
+    scale: 1.075;
+    translate: calc(var(--pointer-x, 0) * -1.7%) calc(var(--pointer-y, 0) * -1.4%);
+    transition: translate 1.05s var(--arrival);
+  }
+  @supports not (animation-timeline: view()) {
+    .restaurant-site .r-page-heading-photo > img { animation: perla-approach 2.8s var(--arrival) backwards; }
+  }
+  .restaurant-site .r-room-light {
+    position: absolute;
+    z-index: 1;
+    display: block;
+    pointer-events: none;
+    inset: -20%;
+    translate: calc(var(--pointer-x, 0) * 32%) calc(var(--pointer-y, 0) * 30%);
+    transition: translate 1.2s var(--arrival);
+    background: radial-gradient(ellipse 29% 42% at 50% 49%, #ffcc852b, #ffd0930d 55%, transparent);
+    mix-blend-mode: screen;
+  }
+  .restaurant-site .r-page-heading-photo::after {
+    animation: perla-etch 1.15s .64s var(--arrival) backwards;
+  }
+  .restaurant-site .r-page-heading-photo .r-container::before {
+    animation: perla-crest 1.05s .52s var(--arrival) backwards;
+  }
+  .restaurant-site .r-page-heading-photo .r-eyebrow,
+  .restaurant-site .r-page-heading-photo .r-container > p:last-child {
+    animation: perla-focus 1s .62s var(--arrival) backwards;
+  }
+  .restaurant-site .r-page-heading-photo h1 > * {
+    animation: perla-line 1.04s .72s var(--arrival) backwards;
+  }
+  .restaurant-site .r-page-heading-photo h1 > em { animation-delay: .88s; }
+  .restaurant-site .r-page-heading-photo .r-container > p:last-child { animation-delay: 1.04s; }
+  .restaurant-site .r-room-pearl { transform-origin: bottom; animation: perla-inlay .84s 1.2s var(--arrival) backwards; }
+  .restaurant-site .r-room-pearl::after { animation: perla-polish 1.75s 1.45s ease-in-out 2; }
+}
+
+@keyframes perla-threshold {
+  from { visibility: visible; }
+  to { visibility: hidden; }
+}
+@keyframes perla-open {
+  from { transform: rotateY(0); }
+  to { transform: rotateY(calc(var(--hinge) * -79deg)); }
+}
+@keyframes perla-approach {
+  from { scale: 1.005; }
+}
+@keyframes perla-crest {
+  from { opacity: 0; transform: perspective(260px) rotateX(-76deg) scale(.66); }
+}
+@keyframes perla-line {
+  from { opacity: 0; clip-path: inset(0 -20% 96%); translate: 0 .45em; }
+  to { opacity: 1; clip-path: inset(-34% -20% -37%); translate: 0 0; }
+}
+@keyframes perla-inlay { from { opacity: 0; scale: .3; } }
+@keyframes perla-polish { 50% { filter: brightness(1.34); transform: scale(1.28); } }
+
+/* Moving the light and the foreground at different speeds adds depth
+   without moving any of the links or changing the visitor's scroll speed. */
+.restaurant-site .r-loupe { display: none; }
+.restaurant-site .r-lightbox {
+  background: radial-gradient(ellipse at 50% 47%, #512717, #1a0e09 77%);
+  color: #ffefd2;
+}
+.restaurant-site .r-lightbox::backdrop { background: #1a0e09; }
+.restaurant-site .r-lightbox figure { min-width: 0; }
+.restaurant-site .r-lightbox figure img {
+  outline: 1px solid #e6bf83a6;
+  outline-offset: 6px;
+  box-shadow: 0 15px 48px #10040477;
+}
+.restaurant-site .r-lightbox figcaption {
+  font: 400 clamp(18px, 1.6vw, 26px)/1.12 var(--r-serif);
+  align-items: baseline;
+}
+.restaurant-site .r-lightbox .r-icon-button { border-color: #e5bf8880; color: #ffe4b2; z-index: 1; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .restaurant-site .r-lightbox[open] figure { animation: perla-album .56s cubic-bezier(.15,.64,.24,1) backwards; }
+  .restaurant-site .r-lightbox[open] figcaption { animation: perla-focus .46s .08s ease-out backwards; }
+  .restaurant-site .r-hero-garnish { transform-origin: 50% 93%; }
+  .restaurant-site .r-hero-editorial { overflow: clip; }
+  .restaurant-site :is(.r-header, main) :is(a.r-button, .rm-hero-copy a[href="#rm-categories"]) {
+    position: relative;
+    overflow: clip;
+  }
+  .restaurant-site :is(.r-header, main) :is(a.r-button, .rm-hero-copy a[href="#rm-categories"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 26%, #ffdb9952 45%, #fff6cf62 48%, transparent 65%);
+    transform: translateX(-105%);
+  }
+  .restaurant-site :is(.r-header, main) :is(a.r-button, .rm-hero-copy a[href="#rm-categories"]):is(:hover, :focus-visible)::after {
+    animation: perla-shine .85s cubic-bezier(.18,.58,.3,1);
+  }
+  @media (pointer: fine) and (hover: hover) and (forced-colors: none) {
+    .restaurant-site .r-hero[data-motion="playing"] .r-hero-garnish i {
+      translate: calc(var(--pointer-x, 0) * var(--sway, -18px)) calc(var(--pointer-y, 0) * var(--sway, -18px));
+      transition: translate .9s cubic-bezier(.13,.64,.28,1);
+    }
+    .restaurant-site .r-hero-garnish :is(.r-basil-leaves, .r-pepper-fine) { --sway: 12px; }
+    .restaurant-site .r-hero-garnish .r-pepper { --sway: -10px; }
+    .restaurant-site .r-booking-photo {
+      translate: calc(var(--pointer-x, 0) * -1.6%) 0;
+      transition: translate 1.3s cubic-bezier(.17,.61,.26,1);
+    }
+    .restaurant-site .r-loupe {
+      display: block;
+      position: fixed;
+      z-index: 35;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+    .restaurant-site .r-loupe > span {
+      position: absolute;
+      inset: -33px;
+      display: grid;
+      place-items: center;
+      color: #fff3d3;
+      background: #541108b3;
+      border: 1px solid #f2d89e;
+      outline: 1px solid #ffe4b36e;
+      outline-offset: -5px;
+      border-radius: 50%;
+      box-shadow: 0 6px 21px #36150c4f;
+      opacity: 0;
+      transform: rotate(-55deg) scale(.5);
+      transition: transform .42s cubic-bezier(.19,.7,.25,1), opacity .14s;
+    }
+    .restaurant-site .r-loupe.is-visible > span { transform: none; opacity: 1; }
+    .restaurant-site .r-loupe.is-visible > span::after {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: calc(50% - 3px);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffecbb;
+      box-shadow: 0 0 8px #fff3d580;
+      transform-origin: center 36px;
+      animation: perla-orbit 4s ease-in-out;
+    }
+    .restaurant-site button.r-magnify { cursor: none; }
+    .restaurant-site .r-magnify :is(.r-photo-expand, .r-gallery-caption > svg, .r-food-caption > svg) { opacity: 0; }
+  }
+}
+
+@keyframes perla-album {
+  from { opacity: .14; transform: perspective(1100px) translateY(28px) rotateX(8deg) scale(.89); }
+}
+@keyframes perla-orbit { to { transform: rotate(360deg); } }
+@keyframes perla-shine { to { transform: translateX(105%); } }

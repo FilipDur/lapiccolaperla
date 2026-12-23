@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ArrowRight, ArrowLeft, Menu, X, Phone, MapPin, Clock, CalendarDays, ChevronDown, Plus, Pause, Play } from "lucide-react";
-import { legacyHashPage, parseRoute, routeHref } from "./routes.js";
+import { legacyHashPage, parseRoute, routeHref, translatedSectionHash } from "./routes.js";
 import { applyPageSeo, getRedirectUrl } from "./seo.js";
 import { usePhotoDepth } from "./usePhotoDepth.js";
 import PhotoPointer from "./PhotoPointer.jsx";
@@ -219,16 +219,20 @@ export default function RestaurantSite({ language = "cs", initialPath, copy = {}
     const next = parseRoute(url.pathname, url.hash);
     if (next.page === "notFound") return;
     event.preventDefault();
-    const keepCategory = route.page === "menu" && next.page === "menu" && next.language !== activeLanguage
-      && menuCategories.some(({ id }) => window.location.hash === `#r-category-${id}`);
-    const destination = routeHref(next.page, next.language) + (keepCategory ? window.location.hash : "");
+    const section = next.hash || translatedSectionHash(route, next, window.location.hash, menuCategories);
+    const destination = routeHref(next.page, next.language) + section;
     if (window.location.pathname !== destination || window.location.hash) window.history.pushState({}, "", destination);
     setRoute(next);
     callbackRef.current?.(next.language);
     setMobileOpen(false);
     setActivePhoto(null);
-    window.scrollTo({ top: 0, behavior: "instant" });
-    requestAnimationFrame(() => mainRef.current?.focus({ preventScroll: true }));
+    if (section !== "#team") window.scrollTo({ top: 0, behavior: "instant" });
+    requestAnimationFrame(() => {
+      if (section === "#team" && window.location.hash === section) {
+        document.getElementById("team")?.scrollIntoView({ behavior: "instant" });
+      }
+      mainRef.current?.focus({ preventScroll: true });
+    });
   }
 
   const nextPhoto = (direction) => {

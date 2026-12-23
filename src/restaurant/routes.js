@@ -31,6 +31,13 @@ const legacySections = {
   team: { page: "about", hash: "#team" }
 };
 
+export function translatedSectionHash(current, next, hash, menuCategories = []) {
+  if (current.page !== next.page || current.language === next.language) return "";
+  if (current.page === "about" && hash === legacySections.team.hash) return hash;
+  if (current.page === "menu" && menuCategories.some(({ id }) => hash === `#r-category-${id}`)) return hash;
+  return "";
+}
+
 /** Resolve public URLs without browser globals; daily offers are Czech only. */
 export function parseRoute(pathname = "/", hash = "", defaultLanguage = "cs") {
   let value = String(pathname || "/");

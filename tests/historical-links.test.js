@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import middleware from "../middleware.js";
-import { parseRoute, routeHref } from "../src/restaurant/routes.js";
+import { parseRoute, routeHref, translatedSectionHash } from "../src/restaurant/routes.js";
 import { getRedirectUrl, publicRoutes, SITE_URL } from "../src/restaurant/seo.js";
 
 const canonicalPaths = new Set(publicRoutes.map(route => route.path));
@@ -73,5 +73,23 @@ test("original HTML section links retain the language and ordinary menu anchors 
       assert.deepEqual(parseRoute(routeHref("home", language), "#" + hash), { page, language });
     }
     assert.deepEqual(parseRoute(routeHref("menu", language), "#r-category-wine"), { page: "menu", language });
+  }
+});
+
+test("language changes keep only matching team and menu sections", () => {
+  const categories = [{ id: "wine" }];
+  for (const language of ["cs", "en", "it", "de"]) {
+    const about = parseRoute(routeHref("about", language), "#team");
+    const menu = parseRoute(routeHref("menu", language), "#r-category-wine");
+    for (const target of ["cs", "en", "it", "de"]) {
+      const nextAbout = parseRoute(routeHref("about", target));
+      const nextMenu = parseRoute(routeHref("menu", target));
+      assert.equal(translatedSectionHash(about, nextAbout, "#team"), language === target ? "" : "#team");
+      assert.equal(translatedSectionHash(menu, nextMenu, "#r-category-wine", categories), language === target ? "" : "#r-category-wine");
+      assert.equal(translatedSectionHash(about, nextMenu, "#team"), "");
+      assert.equal(translatedSectionHash(menu, nextAbout, "#r-category-wine", categories), "");
+      assert.equal(translatedSectionHash(about, nextAbout, "#unknown"), "");
+      assert.equal(translatedSectionHash(menu, nextMenu, "#r-category-unknown", categories), "");
+    }
   }
 });

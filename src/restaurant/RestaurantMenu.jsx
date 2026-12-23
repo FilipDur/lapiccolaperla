@@ -92,7 +92,7 @@ export default function RestaurantMenu({ categories, language, specialItems, spe
       if (window.location.hash === hash) target.scrollIntoView({ behavior: "instant" });
     });
     return () => cancelAnimationFrame(frame);
-  }, []);
+  }, [language]);
 
   useEffect(() => {
     const rail = railRef.current;

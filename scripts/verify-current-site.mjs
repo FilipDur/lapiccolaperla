@@ -97,11 +97,12 @@ async function get(path) {
   const began = performance.now();
   try {
     const response = await fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(20000) });
-    const body = await response.text();
+    const bytes = Buffer.from(await response.arrayBuffer());
+    const body = response.headers.get('content-type')?.startsWith('image/') ? '' : bytes.toString('utf8');
     return {
       path, status: response.status, milliseconds: Math.round(performance.now() - began),
       headers: Object.fromEntries(['content-type', 'location', 'x-robots-tag', 'cache-control'].map(key => [key, response.headers.get(key)])),
-      bodyBytes: Buffer.byteLength(body), sha256: createHash('sha256').update(body).digest('hex'), body,
+      bodyBytes: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex'), body,
     };
   } catch (error) {
     check(path, false, `HTTP request failed: ${error.message}`);
@@ -144,6 +145,8 @@ async function inspectPage(route, expectedStatus = 200) {
   }
   check(scope, parsed.initialData?.pathname === route.path && parsed.initialData?.language === route.language && !parsed.bootstrapError, 'Missing or inconsistent SSR hydration data');
   if (expectedStatus === 404) check(scope, response.headers['x-robots-tag']?.includes('noindex'), '404 lacks X-Robots-Tag noindex');
+  if (route.page === 'about') check(scope, response.body.includes('id="team"'), 'Missing target for historical team link');
+  if (route.page === 'menu') check(scope, response.body.includes('id="r-category-wine"'), 'Missing wine list target');
   const genericMenuTranslations = route.page === 'menu' ? Object.entries(menuNames).map(([original, translations]) => {
     const expected = route.language === 'cs' ? original : translations[route.language];
     const found = parsed.h3.includes(expected);
@@ -166,7 +169,7 @@ check('public inventory', new Set(pages.map(page => page.title)).size === 33, 'P
 check('public inventory', new Set(pages.flatMap(page => page.canonical)).size === 33, 'Public canonicals are not all unique');
 
 const notFound = [];
-for (const [path, language] of [['/seo-audit-missing-20261031', 'cs'], ['/en/seo-audit-missing-20261031', 'en'], ['/it/seo-audit-missing-20261031.html', 'it'], ['/de/seo-audit-missing-20261031', 'de']]) {
+for (const [path, language] of [['/seo-audit-missing-20261031', 'cs'], ['/en/seo-audit-missing-20261031', 'en'], ['/it/seo-audit-missing-20261031.html', 'it'], ['/de/seo-audit-missing-20261031', 'de'], ['/.html', 'cs'], ['/en/.html/', 'en'], ['/cz/not-a-menu', 'cs']]) {
   notFound.push(await inspectPage({ path, language, page: 'notFound' }, 404));
 }
 
@@ -174,6 +177,11 @@ const redirects = [];
 for (const [path, target] of [
   ['/copy-of-home', '/menu'], ['/copy-of-home.html?utm_source=maps', '/menu?utm_source=maps'],
   ['/gallery', '/galerie'], ['/gallery.html', '/galerie'],
+  ['/contact', '/kontakt'], ['/gallery?lang=cs', '/galerie'],
+  ['/cz/menu', '/menu'], ['/menu.html', '/menu'], ['/restaurant', '/o-nas'],
+  ['/vinný-lístek.html', '/menu#r-category-wine'], ['/team', '/o-nas#team'],
+  ['/en/vinny-listek.html/?utm_source=maps', '/en/menu?utm_source=maps#r-category-wine'],
+  ['/it/menu.html/?lang=de', '/de/menu'],
   ['/index.html', '/'], ['/index-en.html', '/en'], ['/index-it.html', '/it'], ['/index-de.html', '/de'], ['/index-de', '/de'], ['/de/', '/de'],
   ['/en/gallery.html?lang=it&x=1&x=2', '/it/galerie?x=1&x=2'],
   ['/menu/?lang=en&category=pasta', '/en/menu?category=pasta'],
@@ -184,10 +192,18 @@ for (const [path, target] of [
   const location = response.headers.location;
   const destination = location ? new URL(location, base) : null;
   check(path, response.status === 308, `Expected direct HTTP 308, received ${response.status}`);
-  check(path, destination && destination.pathname + destination.search === target, `Wrong redirect target: ${location}`);
+  check(path, destination && destination.pathname + destination.search + destination.hash === target, `Wrong redirect target: ${location}`);
+  check(path, pages.some(page => page.path === destination?.pathname && page.status === 200), 'Redirect does not end at a known HTTP 200 page');
   check(path, destination && [base.origin, SITE_URL].includes(destination.origin), 'Unexpected redirect origin');
   const { body, ...record } = response;
   redirects.push({ ...record, expectedTarget: target });
+}
+
+const historicalImages = [];
+for (const name of ['1.avif', '2.avif', '3.avif', '4.avif', '5.avif', '6.avif', 'Logo.avif', 'Logos.avif', 'ig.png', 'webp/_DSR0014.webp']) {
+  const { body, ...image } = await get(`/images/${name}`);
+  check(image.path, image.status === 200 && image.headers['content-type']?.startsWith('image/') && image.bodyBytes > 0, 'Historical image missing or not an image');
+  historicalImages.push(image);
 }
 
 const robotsResponse = await get('/robots.txt');
@@ -218,7 +234,7 @@ const result = {
     ? 'This verifies deployed HTTP responses at the recorded time and their agreement with the local SEO contract. It does not verify browser hydration, analytics event receipt, Search Console indexing or Google account state.'
     : 'This verifies the local preview and source/build agreement, not deployed hosting, browser hydration, Search Console indexing or live Google data.',
   summary: { passed: failures.length === 0, checks: checkCount, failedChecks: failures.length, publicPages: pages.length, notFoundPages: notFound.length, redirectCases: redirects.length, sitemapUrls: locations.length },
-  failures, pages, notFound, redirects,
+  failures, pages, notFound, redirects, historicalImages,
   robots: { ...robotsHttp, content: robotsBody }, sitemap: { ...sitemapHttp, locations },
   googleVerification: { ...verificationHttp, content: verificationBody.trim() },
 };

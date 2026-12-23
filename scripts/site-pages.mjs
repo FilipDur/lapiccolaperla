@@ -13,6 +13,10 @@ export function renderRouteHtml(template, route, options = {}) {
   const seo = getPageSeo(page, language, { hasSpecialMenu: Boolean(options.hasSpecialMenu) });
   let html = template.replace(/<html\b[^>]*>/i, `<html lang="${seo.htmlLang}">`)
     .replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seo.title)}</title>`);
+  if (page === "contact") {
+    // Load the contact heading font before the fallback can wrap to an extra line.
+    html = html.replace("</title>", '</title>\n    <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/cormorant-garamond/normal-latin.woff2" />');
+  }
   const meta = (attribute, name, value) => {
     const tag = `<meta ${attribute}="${name}" content="${escapeHtml(value)}" />`;
     const pattern = new RegExp(`<meta\\b(?=[^>]*\\b${attribute}=["']${name}["'])[^>]*>`, "i");
@@ -39,7 +43,7 @@ export function renderRouteHtml(template, route, options = {}) {
   if (seo.alternates.length) links.push(`<link rel="alternate" hreflang="x-default" href="${SITE_URL}${routeHref(page, "cs")}" />`);
   html = html.replace("</head>", `    ${links.join("\n    ")}\n  </head>`);
   html = html.replace(/<script\b(?=[^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/i, (_, source) =>
-    `<script type="application/ld+json">${serializeJson(getStructuredData(JSON.parse(source), route, seo, SITE_URL))}</script>`);
+    `<script type="application/ld+json">${serializeJson(getStructuredData(JSON.parse(source), route, seo, SITE_URL, options.menuCategories))}</script>`);
   if (typeof options.markup === "string") {
     // Serialize public data only. Escaping '<' prevents script-tag injection.
     const bootstrap = serializeJson({ initialData: options.initialData || {} });

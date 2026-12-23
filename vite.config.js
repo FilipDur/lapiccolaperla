@@ -27,7 +27,7 @@ function publicPages() {
       return next();
     }
     if (pathname.endsWith(".html") && existsSync(resolve(config.publicDir, "." + pathname))) return next();
-    if (pathname.includes(".") && !pathname.endsWith(".html") && pathname !== "/sitemap.xml") return next();
+    if (pathname.includes(".") && !/\.html\/?$/.test(pathname) && pathname !== "/sitemap.xml") return next();
     return createPublicPageHandler({
       loadRenderer: () => preview
         ? import(pathToFileURL(resolve(config.root, ".server/entry-server.js")).href)
@@ -52,6 +52,8 @@ function publicPages() {
 }
 
 export default defineConfig(({ isSsrBuild }) => ({
+  // The public page handler owns document routing. Missing files must stay 404s.
+  appType: "mpa",
   plugins: [react(), ...(!isSsrBuild ? [localMenuApiPlugin(), publicPages()] : [])],
   server: { host: "127.0.0.1", watch: { ignored: ["**/.local/**"] } },
   preview: { host: "127.0.0.1" },

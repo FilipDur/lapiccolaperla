@@ -133,7 +133,7 @@ const publicCopy = {
       title: "Italská energie v pražských uličkách",
       text: [
         "La Piccola Perla vznikla z chuti přenést do centra Prahy atmosféru rodinných italských restaurací: živý stůl, dobré víno, voňavou omáčku a servis, který nechá večer plynout.",
-        "V Perlové ulici na Starém Městě vaříme z italských surovin, s respektem k jednoduchosti a s důrazem na jídla, kvůli kterým se hosté rádi vracejí."
+        "V Perlové ulici na Starém Městě naši kuchaři připravují z italských surovin třeba špagety carbonara nebo rizoto s hřiby a lanýžovým máslem. Pokud váháte mezi dvěma jídly, zeptejte se obsluhy na doporučení."
       ],
       imageAlts: ["Útulný interiér italské restaurace La Piccola Perla v Praze 1", "Tagliata di manzo v restauraci La Piccola Perla"],
       link: "Podívat se dovnitř"
@@ -219,13 +219,13 @@ const publicCopy = {
       reserve: "Book a table",
       menu: "Explore menu"
     },
-    stats: ["guest rating", "online reviews", "open daily", "Perlova 412/1"],
+    stats: ["guest rating", "online reviews", "open daily", "Perlová 412/1"],
     about: {
       eyebrow: "Since 2012",
       title: "Italian energy in Prague’s little streets",
       text: [
         "La Piccola Perla was born from the desire to bring the atmosphere of family-run Italian restaurants to Prague: a lively table, good wine, fragrant sauce and service that lets the evening flow.",
-        "We cook with Italian ingredients, respect for simplicity and a focus on dishes guests love coming back for."
+        "Our chefs use Italian ingredients to make dishes such as spaghetti alla carbonara and porcini risotto with truffle butter. If you’re torn between two dishes, ask your server for a recommendation."
       ],
       imageAlts: ["Cosy interior of La Piccola Perla Italian restaurant in Prague", "Tagliata di manzo at La Piccola Perla"],
       link: "Step inside"
@@ -251,7 +251,7 @@ const publicCopy = {
     gallery: {
       eyebrow: "Gallery",
       title: "Photos that make you hungry",
-      text: "Explore our Perlova Street interior, Italian dishes, wine and desserts before your visit."
+      text: "Explore our Perlová Street interior, Italian dishes, wine and desserts before your visit."
     },
     reservationBlock: {
       eyebrow: "Reservations and orders",
@@ -266,7 +266,7 @@ const publicCopy = {
       addressTitle: "Address",
       phoneTitle: "Phone",
       hoursTitle: "Opening hours",
-      address: ["Perlova 412/1, Old Town", "110 00 Prague 1"],
+      address: ["Perlová 412/1, Old Town", "110 00 Prague 1"],
       hours: ["Mon-Sun", "11:00-23:00"]
     },
     footer: "© 2026 La Piccola Perla. Italian cuisine in the centre of Prague.",
@@ -289,7 +289,7 @@ const publicCopy = {
     },
     photos: {
       "_DSR0014.webp": ["Evening at the wine bar", "Interior"],
-      "_DSR0003.webp": ["Set dining room in Perlova", "Atmosphere"],
+      "_DSR0003.webp": ["Set dining room in Perlová", "Atmosphere"],
       "_DSR0022.webp": ["Long table for gatherings", "Reservations"],
       "_DSR0023.webp": ["Quiet salon", "Interior"],
       "_DSR0026.webp": ["Intimate seating", "Prague 1"],
@@ -326,13 +326,13 @@ const publicCopy = {
       reserve: "Prenota un tavolo",
       menu: "Sfoglia il menu"
     },
-    stats: ["valutazione ospiti", "recensioni online", "aperto ogni giorno", "Perlova 412/1"],
+    stats: ["valutazione ospiti", "recensioni online", "aperto ogni giorno", "Perlová 412/1"],
     about: {
       eyebrow: "Dal 2012",
       title: "Energia italiana nelle vie di Praga",
       text: [
         "La Piccola Perla nasce dal desiderio di portare a Praga l’atmosfera dei ristoranti italiani di famiglia: tavoli vivi, buon vino, sughi profumati e un servizio che lascia scorrere la serata.",
-        "Cuciniamo con ingredienti italiani, rispetto per la semplicità e attenzione ai piatti per cui gli ospiti amano tornare."
+        "I nostri cuochi usano ingredienti italiani per preparare piatti come gli spaghetti alla carbonara e il risotto ai porcini con burro al tartufo. Se siete indecisi, chiedete un consiglio al personale di sala."
       ],
       imageAlts: ["Interno accogliente del ristorante italiano La Piccola Perla a Praga", "Tagliata di manzo alla La Piccola Perla"],
       link: "Guarda l’interno"
@@ -358,7 +358,7 @@ const publicCopy = {
     gallery: {
       eyebrow: "Galleria",
       title: "Foto che fanno venire fame",
-      text: "Scopri gli interni di via Perlova, i piatti italiani, i vini e i dolci prima della tua visita."
+      text: "Scopri gli interni di via Perlová, i piatti italiani, i vini e i dolci prima della tua visita."
     },
     reservationBlock: {
       eyebrow: "Prenotazioni e ordini",
@@ -373,7 +373,7 @@ const publicCopy = {
       addressTitle: "Indirizzo",
       phoneTitle: "Telefono",
       hoursTitle: "Orari di apertura",
-      address: ["Perlova 412/1, Città Vecchia", "110 00 Praga 1"],
+      address: ["Perlová 412/1, Città Vecchia", "110 00 Praga 1"],
       hours: ["Lun-Dom", "11:00-23:00"]
     },
     footer: "© 2026 La Piccola Perla. Cucina italiana nel centro di Praga.",
@@ -396,7 +396,7 @@ const publicCopy = {
     },
     photos: {
       "_DSR0014.webp": ["Sera al wine bar", "Interno"],
-      "_DSR0003.webp": ["Sala apparecchiata in Perlova", "Atmosfera"],
+      "_DSR0003.webp": ["Sala apparecchiata in Perlová", "Atmosfera"],
       "_DSR0022.webp": ["Tavolo lungo per incontrarsi", "Prenotazioni"],
       "_DSR0023.webp": ["Saletta tranquilla", "Interno"],
       "_DSR0026.webp": ["Posti intimi", "Praga 1"],
@@ -439,7 +439,7 @@ const publicCopy = {
       title: "Italienische Lebensfreude in Prags Gassen",
       text: [
         "La Piccola Perla entstand aus dem Wunsch, die Atmosphäre familiengeführter italienischer Restaurants ins Zentrum von Prag zu bringen: ein lebhafter Tisch, guter Wein, duftende Saucen und ein Service, der den Abend entspannt dahinfließen lässt.",
-        "In der Perlová-Straße in der Prager Altstadt kochen wir mit italienischen Zutaten, mit Respekt vor der Einfachheit und mit Blick auf die Gerichte, für die unsere Gäste gerne wiederkommen."
+        "Unser Küchenteam bereitet in der Perlová-Straße in der Prager Altstadt mit italienischen Zutaten Spaghetti alla carbonara und Steinpilzrisotto mit Trüffelbutter zu. Wenn Sie sich nicht entscheiden können, fragen Sie unser Serviceteam nach einer Empfehlung."
       ],
       imageAlts: ["Gemütlicher Innenraum des italienischen Restaurants La Piccola Perla in Prag", "Tagliata di manzo im La Piccola Perla"],
       link: "Einen Blick hineinwerfen"
@@ -1123,7 +1123,7 @@ const localizePrice = (price, language) => {
   return price.replace(/\s*Kč/g, " CZK");
 };
 
-const getLocalizedMenuCategories = (language) => {
+export const getLocalizedMenuCategories = (language) => {
   if (language === "cs") {
     return baseMenuCategories;
   }

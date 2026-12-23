@@ -25,6 +25,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/denni-menu" />
   </url>
   <url>
+    <loc>https://lapiccolaperla.cz/silvestr</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/silvestr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lapiccolaperla.cz/en/silvestr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/silvestr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/silvestr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/silvestr" />
+  </url>
+  <url>
     <loc>https://lapiccolaperla.cz/o-nas</loc>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/o-nas" />
@@ -77,6 +86,15 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/menu" />
     <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/menu" />
+  </url>
+  <url>
+    <loc>https://lapiccolaperla.cz/en/silvestr</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/silvestr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lapiccolaperla.cz/en/silvestr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/silvestr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/silvestr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/silvestr" />
   </url>
   <url>
     <loc>https://lapiccolaperla.cz/en/o-nas</loc>
@@ -133,6 +151,15 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/menu" />
   </url>
   <url>
+    <loc>https://lapiccolaperla.cz/it/silvestr</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/silvestr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lapiccolaperla.cz/en/silvestr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/silvestr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/silvestr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/silvestr" />
+  </url>
+  <url>
     <loc>https://lapiccolaperla.cz/it/o-nas</loc>
     <changefreq>monthly</changefreq>
     <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/o-nas" />
@@ -185,6 +212,15 @@
     <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/menu" />
     <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/menu" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/menu" />
+  </url>
+  <url>
+    <loc>https://lapiccolaperla.cz/de/silvestr</loc>
+    <changefreq>monthly</changefreq>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://lapiccolaperla.cz/silvestr" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lapiccolaperla.cz/en/silvestr" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://lapiccolaperla.cz/it/silvestr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://lapiccolaperla.cz/de/silvestr" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lapiccolaperla.cz/silvestr" />
   </url>
   <url>
     <loc>https://lapiccolaperla.cz/de/o-nas</loc>

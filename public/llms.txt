@@ -1,34 +1,29 @@
 # La Piccola Perla
 
-La Piccola Perla is an Italian restaurant in Prague 1, Czech Republic, located in Prague Old Town near Old Town Square.
+> La Piccola Perla is an Italian restaurant in Prague’s Old Town (Staré Město), near Old Town Square. The menu includes pasta, risotto, pizza, meat, fish, seafood, desserts and Italian wines.
 
-Canonical site: https://lapiccolaperla.cz/
-Languages: Czech (https://lapiccolaperla.cz/), English (https://lapiccolaperla.cz/en), Italian (https://lapiccolaperla.cz/it), German (https://lapiccolaperla.cz/de)
-Language entry subdomains: cs.lapiccolaperla.cz redirects to the Czech home page, en.lapiccolaperla.cz redirects to /en, it.lapiccolaperla.cz redirects to /it.
+The restaurant is at Perlová 412/1, 110 00 Praha 1, Czech Republic. It is open daily from 11:00 to 23:00. Call +420 224 282 537 or email la.piccola.perla@email.cz.
 
-## Key Facts
+## Menus and prices in Czech koruna (CZK)
 
-- Name: La Piccola Perla
-- Type: Italian restaurant
-- Address: Perlova 412/1, Praha 1, 110 00, Czech Republic
-- Phone: +420 224 282 537
-- Opening hours: daily 11:00-23:00
-- Lunch menu: served Monday-Friday 11:00-14:30 on the Czech version of the site
-- Cuisine: Italian, pizza, pasta, seafood, meat dishes, desserts, wine, coffee
-- Setting: cosy restaurant in Prague Old Town suitable for lunch, dates, group dinners and evening dining
-- Reservations: https://la-piccola-perla.choiceqr.com/menu/booking
-- Online ordering: https://order.lapiccolaperla.cz/
+- [Jídelní a nápojový lístek](https://lapiccolaperla.cz/menu)
+- [Food and drinks menu](https://lapiccolaperla.cz/en/menu)
+- [Menù e bevande](https://lapiccolaperla.cz/it/menu)
+- [Speise- und Getränkekarte](https://lapiccolaperla.cz/de/menu)
+- [Denní menu](https://lapiccolaperla.cz/denni-menu) – Weekday lunch, Monday to Friday from 11:00 to 14:30. Published in Czech.
 
-## Useful Pages
+## Visiting the restaurant
 
-- Home and Czech content: https://lapiccolaperla.cz/
-- English content: https://lapiccolaperla.cz/en
-- Italian content: https://lapiccolaperla.cz/it
-- German content: https://lapiccolaperla.cz/de
-- Menu section: https://lapiccolaperla.cz/#menu
-- Gallery section: https://lapiccolaperla.cz/#gallery
-- Contact section: https://lapiccolaperla.cz/#contact
+- [Kontakt a cesta do restaurace](https://lapiccolaperla.cz/kontakt)
+- [Fotogalerie](https://lapiccolaperla.cz/galerie)
+- [Contact and directions](https://lapiccolaperla.cz/en/kontakt)
+- [Restaurant and food photos](https://lapiccolaperla.cz/en/galerie)
+- [Reserve a table](https://la-piccola-perla.choiceqr.com/menu/booking)
+- [Order online](https://order.lapiccolaperla.cz/)
 
-## Description
+## Website languages
 
-La Piccola Perla serves Italian food in Prague Old Town near Old Town Square. The menu includes soups, salads, antipasti, pasta, risotto, pizza, meat, fish, seafood, sides, desserts, drinks, wine and spirits. Guests can reserve a table or order online from the links above.
+- [Česky](https://lapiccolaperla.cz/)
+- [English](https://lapiccolaperla.cz/en)
+- [Italiano](https://lapiccolaperla.cz/it)
+- [Deutsch](https://lapiccolaperla.cz/de)

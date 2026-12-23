@@ -41,9 +41,9 @@ const descriptions = {
     home: "Italian restaurant in Prague Old Town, steps from Old Town Square. Pasta, pizza, seafood and Italian wines. Open daily 11:00–23:00. Book a table.",
     about: "Meet La Piccola Perla, an Italian restaurant in Prague Old Town. Discover our story, our food and a place to enjoy time around the table.",
     menu: "Explore the food and drinks menu with prices at La Piccola Perla in Prague 1: pasta, pizza, seafood, desserts and Italian wines. Book your table online.",
-    gallery: "Explore photographs of our restaurant, Italian dishes and the atmosphere at La Piccola Perla on Perlova Street in Prague.",
-    reservation: "Book a table at La Piccola Perla, an Italian restaurant on Perlova Street in Prague 1. Reserve online or call +420 224 282 537. Open daily 11:00–23:00.",
-    contact: "Find La Piccola Perla at Perlova 412/1, Prague 1. Call +420 224 282 537. Open every day 11:00–23:00. Directions and contact details.",
+    gallery: "Explore photographs of our restaurant, Italian dishes and the atmosphere at La Piccola Perla on Perlová Street in Prague.",
+    reservation: "Book a table at La Piccola Perla, an Italian restaurant on Perlová Street in Prague 1. Reserve online or call +420 224 282 537. Open daily 11:00–23:00.",
+    contact: "Find La Piccola Perla at Perlová 412/1, Prague 1. Call +420 224 282 537. Open every day 11:00–23:00. Directions and contact details.",
     special: "Discover the current special menu at La Piccola Perla in Prague. Seasonal Italian dishes with prices, alongside our regular menu.",
     privacy: "Privacy information for the La Piccola Perla website: the operator, visitor data, browser storage, external services and contact details for enquiries.",
     notFound: "We could not find this page. Explore the menu, book a table or visit the La Piccola Perla home page."
@@ -77,16 +77,16 @@ export const publicRoutes = publicLanguages.flatMap(language => Object.keys(rest
   .filter(page => language === 'cs' || page !== 'daily')
   .map(page => ({page, language, path: routeHref(page, language)})));
 
-export function getRedirectUrl(input) {
+export function getRedirectUrl(input, defaultLanguage = 'cs') {
   const original = input instanceof URL ? input : new URL(input, SITE_URL);
   const url = new URL(original.href);
-  const route = parseRoute(url.pathname);
+  const route = parseRoute(url.pathname, '', defaultLanguage);
   if (route.page === 'notFound') return null;
   const requestedLanguage = url.searchParams.get('lang');
   const hasLanguage = publicLanguages.includes(requestedLanguage);
   const path = routeHref(route.page, hasLanguage ? requestedLanguage : route.language);
   if (hasLanguage) url.searchParams.delete('lang');
-  const target = path + url.search + url.hash;
+  const target = path + url.search + (url.hash || route.hash || '');
   return target === original.pathname + original.search + original.hash ? null : target;
 }
 
@@ -135,5 +135,5 @@ export function applyPageSeo(page, language, options) {
   for (const alternate of seo.alternates) addLink({rel:'alternate',hreflang:alternate.language,href:alternate.href});
   if (seo.alternates.length) addLink({rel:'alternate',hreflang:'x-default',href:seo.alternates.find(entry=>entry.language==='cs').href});
   const schema=document.head.querySelector('script[type="application/ld+json"]');
-  if (schema) { try { schema.textContent=JSON.stringify(getStructuredData(JSON.parse(schema.textContent),{page,language:seo.htmlLang},seo,SITE_URL)); } catch {} }
+  if (schema) { try { schema.textContent=JSON.stringify(getStructuredData(JSON.parse(schema.textContent),{page,language:seo.htmlLang},seo,SITE_URL,options?.menuCategories)); } catch {} }
 }

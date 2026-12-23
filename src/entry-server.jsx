@@ -1,6 +1,6 @@
 import React from "react";
 import { renderToString } from "react-dom/server";
-import App from "./App.jsx";
+import App, { getLocalizedMenuCategories } from "./App.jsx";
 import { getCompleteSpecialMenuItems } from "./components/SpecialMenuSection.jsx";
 import { renderRouteHtml, renderSitemap } from "../scripts/site-pages.mjs";
 import { getRestaurantDate } from "./lib/restaurantDate.js";
@@ -16,5 +16,6 @@ export function renderDocument(template, route, initialData = {}) {
     specialMenuItems: getCompleteSpecialMenuItems(initialData.specialMenuItems || []),
   };
   const markup = renderToString(<App initialData={data} />);
-  return renderRouteHtml(template, route, { markup, initialData: data, hasSpecialMenu: data.specialMenuItems.length > 0 });
+  const menuCategories = route.page === "menu" ? getLocalizedMenuCategories(route.language || "cs") : undefined;
+  return renderRouteHtml(template, route, { markup, initialData: data, hasSpecialMenu: data.specialMenuItems.length > 0, menuCategories });
 }

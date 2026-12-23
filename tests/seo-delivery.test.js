@@ -29,6 +29,9 @@ test("all current-design pages render full public HTML, metadata and safe bootst
       assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${route.path}"`), route.path);
       assert.ok(html.includes(`<html lang="${route.language}">`), route.path);
       assert.ok(html.includes(`<meta name="robots" content="${seo.robots}"`), route.path);
+      assert.equal((html.match(/<link rel="preload" as="font"[^>]+normal-latin\.woff2/g) || []).length, route.page === "contact" ? 1 : 0, route.path);
+      if (route.page === "about") assert.match(html, /id="team"/);
+      if (route.page === "menu") assert.match(html, /id="r-category-wine"/);
       assert.equal((html.match(/hreflang=/g) || []).length, route.page === "daily" ? 2 : 5, route.path);
       assert.ok(html.includes("#940b0b"), "current red brand theme retained");
       const bootstrap = JSON.parse(html.match(/<script id="perla-initial-data" type="application\/json">([\s\S]*?)<\/script>/)[1]);
@@ -81,6 +84,11 @@ test("current sitemap follows live offer state and omits nonexistent reservation
     assert.equal(xml.includes("/specialni-menu"), hasSpecialMenu);
     assert.doesNotMatch(xml, /\/rezervace|\/reservation|\/prenotazioni|\/admin|\/copy-of-home|\/gallery/);
   }
+});
+
+test("the public fallback sitemap matches the generated version without a live offer", async () => {
+  const fallback = await readFile(new URL("../public/sitemap.xml", import.meta.url), "utf8");
+  assert.equal(fallback.replaceAll("\r\n", "\n"), renderSitemap());
 });
 
 test("middleware redirects observed historical URLs once and forwards canonical document queries safely", () => {
@@ -158,8 +166,12 @@ test("production packaging includes the server renderer and never rewrites every
   assert.equal((config.rewrites || []).some(({ source }) => source === "/(.*)"), false);
   assert.ok(config.redirects.length < 1024);
   assert.ok(config.redirects.every(({ has }) => has?.some(({ type }) => type === "host")), "path and lang normalization belong together in middleware");
-  assert.deepEqual([...new Set(config.redirects.flatMap(({ has }) => has.filter(({ type }) => type === "host").map(({ value }) => value)))].sort(), ["cs.lapiccolaperla.cz", "en.lapiccolaperla.cz", "it.lapiccolaperla.cz", "lapiccolaperla.vercel.app", "www.lapiccolaperla.cz"].sort());
-  for (const redirect of config.redirects.filter(({ source }) => source === "/:path*")) assert.equal(redirect.destination, SITE_URL + "/:path*");
+  assert.deepEqual(config.redirects.map(rule => rule.has[0].value).sort(), ["cs.lapiccolaperla.cz", "de.lapiccolaperla.cz", "en.lapiccolaperla.cz", "it.lapiccolaperla.cz", "lapiccolaperla.vercel.app", "www.lapiccolaperla.cz"].sort());
+  for (const redirect of config.redirects) {
+    assert.equal(redirect.destination, SITE_URL + "/:path");
+    assert.equal(redirect.source, "/:path((?:api/|assets/|images/|src/|node_modules/|_vercel/|@).*)");
+    assert.equal(redirect.permanent, true);
+  }
   const verification = await readFile(new URL("../public/google260a340fd746cdf3.html", import.meta.url), "utf8");
   assert.equal(verification.trim(), "google-site-verification: google260a340fd746cdf3.html");
 });
